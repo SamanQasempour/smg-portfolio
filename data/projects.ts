@@ -1,4 +1,4 @@
-export interface Project {
+export interface Product {
   id: string;
   title: string;
   description: string;
@@ -9,66 +9,71 @@ export interface Project {
   demo?: string;
   featured?: boolean;
   architecture?: string;
+  status: "live" | "in-development" | "planned";
 }
 
-export const projects: Project[] = [
+export const products: Product[] = [
   {
-    id: "nexusops",
-    title: "NexusOps",
+    id: "server-bot-reporter",
+    title: "Server Bot Reporter",
     description:
-      "Modern DevOps Control Center designed to monitor infrastructure, containers and automation workflows.",
+      "A read-only Telegram bot for monitoring Linux server health, including CPU, RAM, disk, uptime, and Docker containers.",
     longDescription:
-      "A comprehensive DevOps dashboard that provides real-time monitoring of containers, infrastructure health, and automated deployment pipelines. Built with modern technologies for maximum reliability and performance.",
-    tags: ["Docker", "Linux", "Python", "Automation", "Monitoring", "AI"],
-    image: "/images/nexusops.png",
-    github: "https://github.com/samansmg/nexusops",
-    demo: "https://nexusops.samansmg.ir",
+      "A feature-rich Telegram bot that integrates with monitoring systems to provide real-time alerts, server management commands, and deployment automation directly from Telegram. Built with Python and aiogram for maximum reliability.",
+    tags: ["Python", "Docker", "Linux", "Telegram", "Monitoring"],
+    image: "/images/server-bot.png",
+    github: "https://github.com/samanqasempour/server-bot-reporter",
     featured: true,
     architecture:
-      "Microservices architecture with real-time WebSocket connections, container orchestration monitoring, and AI-powered anomaly detection.",
+      "Python-based microservice with aiogram framework, Docker containerization, and real-time system metrics collection.",
+    status: "live",
   },
   {
-    id: "smart-shift-scheduler",
-    title: "Smart Shift Scheduler",
+    id: "dockerorbit",
+    title: "DockerOrbit",
     description:
-      "Intelligent shift scheduling system with automated conflict resolution and optimization.",
+      "A friendly, no-nonsense guide to installing and using Docker - in English & Farsi.",
     longDescription:
-      "An AI-powered scheduling platform that automates shift planning, resolves conflicts, and optimizes workforce allocation based on various constraints and preferences.",
-    tags: ["Python", "Django", "Automation", "AI"],
-    image: "/images/shift-scheduler.png",
-    github: "https://github.com/samansmg/smart-shift-scheduler",
+      "A comprehensive Docker guide that covers installation, configuration, and best practices for containerization. Available in both English and Farsi for the global developer community.",
+    tags: ["Docker", "Linux", "DevOps", "Documentation"],
+    image: "/images/dockerorbit.png",
+    github: "https://github.com/samanqasempour/DockerOrbit",
+    status: "live",
   },
   {
-    id: "telegram-devops-bot",
-    title: "Telegram DevOps Bot",
+    id: "singbox-vless-reality",
+    title: "SingBox VLESS Reality",
     description:
-      "Telegram bot for DevOps automation, monitoring alerts, and infrastructure management.",
+      "A step-by-step guide to setting up a transparent VPN tunnel on Linux using sing-box with VLESS + Reality + gRPC.",
     longDescription:
-      "A feature-rich Telegram bot that integrates with monitoring systems to provide real-time alerts, server management commands, and deployment automation directly from Telegram.",
-    tags: ["Python", "Docker", "Linux", "Automation"],
-    image: "/images/telegram-bot.png",
-    github: "https://github.com/samansmg/telegram-devops-bot",
+      "A comprehensive guide for setting up secure VPN tunnels using sing-box with VLESS protocol, Reality encryption, and gRPC transport. Designed for privacy-focused developers.",
+    tags: ["Linux", "VPN", "Security", "Networking"],
+    image: "/images/singbox.png",
+    github: "https://github.com/samanqasempour/singbox-vless-reality-setup",
+    status: "live",
   },
   {
-    id: "infra-automation",
-    title: "Infrastructure Automation",
+    id: "github-daily-activity",
+    title: "GitHub Daily Activity",
     description:
-      "End-to-end infrastructure automation with Terraform and Ansible for cloud deployments.",
+      "Automatically create a daily GitHub contribution on Windows using Git and Task Scheduler.",
     longDescription:
-      "A complete infrastructure-as-code solution that automates cloud resource provisioning, configuration management, and deployment workflows across multiple environments.",
-    tags: ["Terraform", "Ansible", "Linux", "Docker"],
-    image: "/images/infra-auto.png",
-    github: "https://github.com/samansmg/infra-automation",
+      "An automation tool that keeps your GitHub contribution graph green by automatically creating daily commits. Uses Windows Task Scheduler for reliable execution.",
+    tags: ["Shell", "Automation", "Git", "Windows"],
+    image: "/images/github-activity.png",
+    github: "https://github.com/samanqasempour/github-daily-activity",
+    status: "live",
   },
   {
-    id: "server-monitoring",
-    title: "Server Monitoring System",
+    id: "ice-cooler-3d",
+    title: "Ice Cooler 3D",
     description:
-      "Real-time server monitoring with alerts, dashboards, and performance analytics.",
+      "3D view of ice cooler made with HTML5, CSS3, JavaScript, and Three.js.",
     longDescription:
-      "A comprehensive monitoring solution that tracks server health, network performance, and application metrics with intelligent alerting and beautiful dashboards.",
-    tags: ["Python", "Monitoring", "Docker", "Linux"],
-    image: "/images/server-monitoring.png",
-    github: "https://github.com/samansmg/server-monitoring",
+      "An interactive 3D visualization of an ice cooler built with modern web technologies. Demonstrates proficiency in Three.js, 3D modeling, and web-based rendering.",
+    tags: ["HTML5", "CSS3", "JavaScript", "Three.js", "3D"],
+    image: "/images/ice-cooler.png",
+    github: "https://github.com/samanqasempour/Ice-Cooler-3D",
+    status: "live",
   },
 ];

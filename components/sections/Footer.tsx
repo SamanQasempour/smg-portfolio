@@ -1,26 +1,36 @@
 "use client";
 
 import { Container } from "@/components/ui/Container";
-import { SITE_CONFIG, NAV_LINKS } from "@/lib/constants";
+import { SITE_CONFIG } from "@/lib/constants";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function Footer() {
+  const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
 
+  const navLinks = [
+    { label: t.nav.home, href: "#home" },
+    { label: t.nav.products, href: "#products" },
+    { label: t.nav.stack, href: "#stack" },
+    { label: t.nav.about, href: "#about" },
+    { label: t.nav.contact, href: "#contact" },
+  ];
+
   return (
-    <footer className="border-t border-border py-12">
+    <footer className="border-t border-border py-16">
       <Container>
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-[10px] bg-gradient-to-br from-primary to-accent flex items-center justify-center font-bold text-white text-xs">
-              SMG
+              {SITE_CONFIG.name}
             </div>
             <span className="text-sm text-text-secondary">
-              &copy; {currentYear} {SITE_CONFIG.fullName}. All rights reserved.
+              &copy; {currentYear} {SITE_CONFIG.name}. {t.footer.rights}
             </span>
           </div>
 
-          <nav className="flex items-center gap-6">
-            {NAV_LINKS.map((link) => (
+          <nav className="flex items-center gap-8" aria-label="Footer navigation">
+            {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -32,8 +42,8 @@ export function Footer() {
           </nav>
 
           <p className="text-xs text-text-secondary">
-            Built with{" "}
-            <span className="text-primary">Next.js</span> &amp;{" "}
+            {t.footer.builtWith}{" "}
+            <span className="text-primary">Next.js</span> {t.footer.and}{" "}
             <span className="text-accent">Tailwind CSS</span>
           </p>
         </div>

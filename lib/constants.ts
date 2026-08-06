@@ -1,23 +1,24 @@
 export const SITE_CONFIG = {
   name: "SMG",
   fullName: "Saman Qasempour",
-  title: "SMG | DevOps Engineer & Developer",
+  title: "SMG | Building the Future of Technology",
   description:
-    "Premium digital identity platform showcasing DevOps engineering, software development, and modern technology products by Saman Qasempour.",
+    "SMG is a technology brand focused on building reliable systems, DevOps automation, and modern digital products. Engineering the future of infrastructure.",
   url: "https://samansmg.ir",
   ogImage: "/og-image.png",
+  email: "hello@samansmg.ir",
   links: {
-    github: "https://github.com/samansmg",
+    github: "https://github.com/SamanQasempour",
     linkedin: "https://linkedin.com/in/samansmg",
-    instagram: "https://instagram.com/samansmg",
+    instagram: "https://instagram.com/saman_s.m.g",
   },
 } as const;
 
 export const NAV_LINKS = [
   { label: "Home", href: "#home" },
-  { label: "Projects", href: "#projects" },
+  { label: "Products", href: "#products" },
   { label: "Stack", href: "#stack" },
-  { label: "Journey", href: "#journey" },
+  { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
@@ -32,4 +33,33 @@ export const COLORS = {
   textSecondary: "#94A3B8",
   border: "#1E293B",
   borderLight: "#334155",
+} as const;
+
+export const ABOUT = {
+  mission:
+    "Building reliable systems and modern technology products that make a real difference. SMG is engineering the future of infrastructure.",
+  values: [
+    {
+      title: "Engineering Excellence",
+      description: "Every system is built with precision and care.",
+    },
+    {
+      title: "Reliability",
+      description: "Systems that work, always. No compromises.",
+    },
+    {
+      title: "Innovation",
+      description: "Pushing boundaries of what's possible with technology.",
+    },
+    {
+      title: "Simplicity",
+      description: "Complex problems deserve simple, elegant solutions.",
+    },
+  ],
+  stats: [
+    { label: "Products", value: "5+" },
+    { label: "Technologies", value: "20+" },
+    { label: "Experience", value: "2+" },
+    { label: "Open Source", value: "8" },
+  ],
 } as const;

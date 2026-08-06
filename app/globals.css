@@ -29,6 +29,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -38,6 +39,16 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+/* RTL Support */
+html[dir="rtl"] body {
+  font-family: "Vazirmatn", var(--font-geist);
+}
+
+html[dir="rtl"] .gradient-text {
+  direction: ltr;
+  unicode-bidi: bidi-override;
 }
 
 ::selection {
@@ -62,6 +73,7 @@ body {
   background: var(--color-text-secondary);
 }
 
+/* Glassmorphism */
 .glass {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(20px);
@@ -76,6 +88,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
+/* Gradient Text */
 .gradient-text {
   background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
   -webkit-background-clip: text;
@@ -83,6 +96,23 @@ body {
   background-clip: text;
 }
 
+/* 3D Text Effect */
+.text-3d {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.text-3d-strong {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.15),
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Gradient Border */
 .gradient-border {
   position: relative;
 }
@@ -100,6 +130,266 @@ body {
   pointer-events: none;
 }
 
+/* Shadows */
+.shadow-brand {
+  box-shadow:
+    0 4px 14px 0 rgba(59, 130, 246, 0.25),
+    0 2px 6px 0 rgba(59, 130, 246, 0.15);
+}
+
+.shadow-brand-lg {
+  box-shadow:
+    0 8px 32px 0 rgba(59, 130, 246, 0.3),
+    0 4px 12px 0 rgba(59, 130, 246, 0.2);
+}
+
+.shadow-accent {
+  box-shadow:
+    0 4px 14px 0 rgba(139, 92, 246, 0.25),
+    0 2px 6px 0 rgba(139, 92, 246, 0.15);
+}
+
+.shadow-depth {
+  box-shadow:
+    0 8px 32px 0 rgba(0, 0, 0, 0.25),
+    0 2px 8px 0 rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.shadow-depth-lg {
+  box-shadow:
+    0 16px 48px 0 rgba(0, 0, 0, 0.35),
+    0 4px 12px 0 rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+   3D Premium Button System
+   ============================================ */
+
+/* Base 3D Button */
+.btn-3d {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-geist);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transform: translateY(0);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Primary Button - 3D Blue */
+.btn-3d-primary {
+  color: #ffffff;
+  background: linear-gradient(180deg, #60A5FA 0%, #3B82F6 50%, #2563EB 100%);
+  border-radius: 12px;
+  padding: 12px 32px;
+  min-height: 44px;
+
+  /* 3D Depth Layers */
+  box-shadow:
+    /* Bottom solid edge - physical thickness */
+    0 4px 0 0 #1D4ED8,
+    /* Soft glow underneath */
+    0 6px 20px 0 rgba(59, 130, 246, 0.4),
+    /* Subtle spread */
+    0 2px 8px 0 rgba(59, 130, 246, 0.2),
+    /* Inset glossy highlight at top */
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+
+  /* Subtle border for definition */
+  border-bottom: none;
+}
+
+.btn-3d-primary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #93C5FD 0%, #60A5FA 50%, #3B82F6 100%);
+  box-shadow:
+    /* Bottom edge grows with lift */
+    0 6px 0 0 #1D4ED8,
+    /* Expanded glow */
+    0 10px 30px 0 rgba(59, 130, 246, 0.5),
+    /* Wider spread */
+    0 4px 12px 0 rgba(59, 130, 246, 0.3),
+    /* Stronger highlight */
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-3d-primary:active {
+  transform: translateY(4px);
+  background: linear-gradient(180deg, #3B82F6 0%, #2563EB 50%, #1D4ED8 100%);
+  box-shadow:
+    /* Bottom edge disappears - pressed flat */
+    0 0 0 0 #1D4ED8,
+    /* Minimal glow */
+    0 1px 4px 0 rgba(59, 130, 246, 0.3),
+    /* No spread */
+    0 0px 2px 0 rgba(59, 130, 246, 0.15),
+    /* Reduced highlight */
+    inset 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+  transition-duration: 0.08s;
+}
+
+.btn-3d-primary:focus-visible {
+  outline: 2px solid #60A5FA;
+  outline-offset: 3px;
+}
+
+/* Secondary Button - 3D Glass */
+.btn-3d-secondary {
+  color: #ffffff;
+  background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 12px;
+  padding: 12px 32px;
+  min-height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  box-shadow:
+    0 4px 0 0 rgba(0, 0, 0, 0.4),
+    0 6px 20px 0 rgba(0, 0, 0, 0.25),
+    0 2px 8px 0 rgba(0, 0, 0, 0.15),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.btn-3d-secondary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.08) 100%);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 6px 0 0 rgba(0, 0, 0, 0.4),
+    0 10px 30px 0 rgba(0, 0, 0, 0.3),
+    0 4px 12px 0 rgba(0, 0, 0, 0.2),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.btn-3d-secondary:active {
+  transform: translateY(4px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+  box-shadow:
+    0 0 0 0 rgba(0, 0, 0, 0.4),
+    0 1px 4px 0 rgba(0, 0, 0, 0.2),
+    0 0px 2px 0 rgba(0, 0, 0, 0.1),
+    inset 0 1px 2px 0 rgba(0, 0, 0, 0.15);
+  transition-duration: 0.08s;
+}
+
+.btn-3d-secondary:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 3px;
+}
+
+/* Ghost Button - No 3D depth */
+.btn-3d-ghost {
+  color: #94A3B8;
+  background: transparent;
+  border-radius: 12px;
+  padding: 12px 24px;
+  min-height: 44px;
+  box-shadow: none;
+}
+
+.btn-3d-ghost:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-1px);
+}
+
+.btn-3d-ghost:active {
+  transform: translateY(1px);
+  background: rgba(255, 255, 255, 0.03);
+  transition-duration: 0.08s;
+}
+
+.btn-3d-ghost:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 3px;
+}
+
+/* Size Variants */
+.btn-3d-sm {
+  font-size: 14px;
+  padding: 10px 24px;
+  min-height: 40px;
+  gap: 6px;
+}
+
+.btn-3d-sm.btn-3d-primary {
+  box-shadow:
+    0 3px 0 0 #1D4ED8,
+    0 4px 14px 0 rgba(59, 130, 246, 0.35),
+    0 2px 6px 0 rgba(59, 130, 246, 0.15),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-3d-sm.btn-3d-primary:hover {
+  box-shadow:
+    0 5px 0 0 #1D4ED8,
+    0 8px 24px 0 rgba(59, 130, 246, 0.45),
+    0 3px 10px 0 rgba(59, 130, 246, 0.25),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-3d-sm.btn-3d-primary:active {
+  box-shadow:
+    0 0 0 0 #1D4ED8,
+    0 1px 3px 0 rgba(59, 130, 246, 0.25),
+    0 0px 1px 0 rgba(59, 130, 246, 0.1),
+    inset 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.btn-3d-lg {
+  font-size: 16px;
+  padding: 14px 40px;
+  min-height: 48px;
+  gap: 10px;
+}
+
+.btn-3d-lg.btn-3d-primary {
+  box-shadow:
+    0 5px 0 0 #1D4ED8,
+    0 8px 28px 0 rgba(59, 130, 246, 0.45),
+    0 3px 10px 0 rgba(59, 130, 246, 0.25),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-3d-lg.btn-3d-primary:hover {
+  box-shadow:
+    0 7px 0 0 #1D4ED8,
+    0 12px 36px 0 rgba(59, 130, 246, 0.5),
+    0 5px 14px 0 rgba(59, 130, 246, 0.3),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-3d-lg.btn-3d-primary:active {
+  box-shadow:
+    0 0 0 0 #1D4ED8,
+    0 1px 5px 0 rgba(59, 130, 246, 0.3),
+    0 0px 2px 0 rgba(59, 130, 246, 0.15),
+    inset 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Disabled State */
+.btn-3d:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Animations */
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
@@ -113,4 +403,43 @@ body {
 @keyframes grid-move {
   0% { transform: translateY(0); }
   100% { transform: translateY(40px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Accessibility: Focus states */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Skip to content link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-primary);
+  color: white;
+  padding: 8px 16px;
+  z-index: 100;
+  transition: top 0.3s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

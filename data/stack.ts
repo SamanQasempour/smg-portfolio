@@ -6,18 +6,42 @@ export interface StackCategory {
 
 export const stackCategories: StackCategory[] = [
   {
-    name: "DevOps",
+    name: "DevOps & Cloud",
     icon: "Server",
-    skills: ["Linux", "Docker", "Kubernetes", "Terraform", "Ansible"],
+    skills: [
+      "Linux",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "Ansible",
+      "AWS",
+      "Nginx",
+      "GitHub Actions",
+    ],
   },
   {
-    name: "Development",
+    name: "Programming",
     icon: "Code",
-    skills: ["Python", "Django", "JavaScript", "React", "TypeScript"],
+    skills: [
+      "Python",
+      "Bash",
+      "JavaScript",
+      "TypeScript",
+      "HTML5",
+      "CSS3",
+    ],
   },
   {
-    name: "AI & Automation",
+    name: "Monitoring & AI",
     icon: "Brain",
-    skills: ["LLM", "AI Agents", "Automation", "Monitoring"],
+    skills: [
+      "Prometheus",
+      "Grafana",
+      "MySQL",
+      "PostgreSQL",
+      "Redis",
+      "AI Agents",
+      "Automation",
+    ],
   },
 ];
