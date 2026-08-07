@@ -18,7 +18,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="border-t border-border py-16">
+    <footer className="border-t border-border py-16" role="contentinfo">
       <Container>
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex items-center gap-3">
@@ -36,6 +36,7 @@ export function Footer() {
                 key={link.href}
                 href={link.href}
                 className="text-sm text-text-secondary hover:text-text transition-colors"
+                aria-label={link.label}
               >
                 {link.label}
               </a>

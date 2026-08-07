@@ -32,6 +32,9 @@ export const metadata: Metadata = {
     "TypeScript",
     "Cloud",
     "AWS",
+    "Terraform",
+    "Open Source",
+    "Backend Developer",
   ],
   authors: [{ name: SITE_CONFIG.fullName }],
   creator: SITE_CONFIG.fullName,
@@ -42,7 +45,7 @@ export const metadata: Metadata = {
     url: SITE_CONFIG.url,
     title: "Saman Qasempour | DevOps Engineer & AI Developer",
     description:
-      "Building scalable infrastructure, automation systems and AI-powered solutions.",
+      "Building scalable infrastructure, automation systems, and AI-powered solutions.",
     siteName: SITE_CONFIG.name,
     images: [
       {
@@ -57,7 +60,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Saman Qasempour | DevOps Engineer & AI Developer",
     description:
-      "Building scalable infrastructure, automation systems and AI-powered solutions.",
+      "Building scalable infrastructure, automation systems, and AI-powered solutions.",
     images: [SITE_CONFIG.ogImage],
   },
   robots: {
@@ -95,6 +98,20 @@ export default function RootLayout({
               name: SITE_CONFIG.fullName,
               url: SITE_CONFIG.url,
               jobTitle: "DevOps Engineer & AI Developer",
+              description: "Building reliable infrastructure, automation systems, and AI-powered tools.",
+              knowsAbout: [
+                "DevOps",
+                "Linux",
+                "Docker",
+                "Kubernetes",
+                "Python",
+                "TypeScript",
+                "Cloud Infrastructure",
+                "Artificial Intelligence",
+                "Automation",
+                "CI/CD",
+                "Infrastructure as Code",
+              ],
               worksFor: {
                 "@type": "Organization",
                 name: SITE_CONFIG.name,
@@ -104,6 +121,7 @@ export default function RootLayout({
                 SITE_CONFIG.links.github,
                 SITE_CONFIG.links.linkedin,
                 SITE_CONFIG.links.instagram,
+                SITE_CONFIG.links.telegram,
               ],
             }),
           }}

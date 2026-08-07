@@ -13,7 +13,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center pt-32 md:pt-36 pb-20 md:pb-28 overflow-hidden"
+      className="relative min-h-screen flex items-center pt-32 md:pt-40 pb-24 md:pb-32 overflow-hidden"
     >
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 -left-32 w-96 h-96 bg-primary/10 rounded-full blur-[120px] animate-[pulse-glow_4s_ease-in-out_infinite]" />
@@ -23,16 +23,12 @@ export function Hero() {
 
       <Container className="relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-          >
+          <div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 glass rounded-full mb-10 shadow-depth"
+              transition={{ delay: 0.1, duration: 0.5 }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 glass rounded-full mb-8 shadow-depth"
             >
               <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
               <span className="text-sm text-text-secondary">
@@ -40,19 +36,39 @@ export function Hero() {
               </span>
             </motion.div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-bold leading-[1.1] tracking-tight mb-6 text-3d-strong">
+            <motion.h1
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="text-4xl sm:text-5xl lg:text-[76px] font-extrabold leading-[1.05] tracking-tight mb-6 text-3d-strong"
+            >
               {t.hero.name}
-            </h1>
+            </motion.h1>
 
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-semibold mb-6 gradient-text">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 0.6 }}
+              className="text-xl sm:text-2xl lg:text-3xl font-semibold mb-7 gradient-text leading-snug"
+            >
               {t.hero.role}
-            </h2>
+            </motion.h2>
 
-            <p className="text-lg text-text-secondary max-w-lg mb-12 leading-relaxed">
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8, duration: 0.6 }}
+              className="text-lg text-text-secondary max-w-lg mb-12 leading-relaxed"
+            >
               {t.hero.description}
-            </p>
+            </motion.p>
 
-            <div className="flex flex-wrap gap-5">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.0, duration: 0.6 }}
+              className="flex flex-wrap gap-4"
+            >
               <a href="#projects">
                 <Button variant="primary" size="lg">
                   {t.hero.cta1}
@@ -65,13 +81,13 @@ export function Hero() {
                   {t.hero.cta2}
                 </Button>
               </a>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
 
           <motion.div
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
           >
             <Terminal />
           </motion.div>

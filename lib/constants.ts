@@ -16,12 +16,11 @@ export const SITE_CONFIG = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Journey", href: "#journey" },
-  { label: "Contact", href: "#contact" },
+  { id: "home", label: "Home", href: "#home" },
+  { id: "about", label: "About", href: "#about" },
+  { id: "skills", label: "Skills", href: "#skills" },
+  { id: "projects", label: "Projects", href: "#projects" },
+  { id: "contact", label: "Contact", href: "#contact" },
 ] as const;
 
 export const COLORS = {
@@ -39,7 +38,7 @@ export const COLORS = {
 
 export const ABOUT = {
   mission:
-    "Saman Qasempour is a developer passionate about DevOps, Artificial Intelligence, and modern software infrastructure. He builds reliable systems using Linux, Docker, automation tools, cloud technologies, and modern programming frameworks.",
+    "I'm Saman — a developer who fell in love with how things work under the hood. My journey started with curiosity about servers and operating systems, and it grew into a passion for DevOps, AI, and building infrastructure that just works.",
   values: [
     {
       title: "Engineering Excellence",
@@ -62,7 +61,7 @@ export const ABOUT = {
     { label: "Projects", value: "8+" },
     { label: "Technologies", value: "25+" },
     { label: "Experience", value: "3+" },
-    { label: "Open Source", value: "8" },
+    { label: "Open Source", value: "6+" },
   ],
 } as const;
 

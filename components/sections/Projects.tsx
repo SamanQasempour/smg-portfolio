@@ -19,28 +19,28 @@ export function Projects() {
   const { t } = useLanguage();
 
   return (
-    <section id="projects" className="relative py-4">
+    <section id="projects" className="relative py-20 md:py-28">
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-20"
+          className="text-center mb-16 md:mb-20"
         >
-          <p className="text-sm text-primary font-medium uppercase tracking-wider mb-5">
+          <p className="text-sm text-primary font-medium uppercase tracking-wider mb-4">
             {t.projects.label}
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-8">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
             {t.projects.title}{" "}
             <span className="gradient-text">{t.projects.titleHighlight}</span>
           </h2>
-          <p className="text-text-secondary max-w-2xl mx-auto leading-relaxed text-lg">
+          <p className="text-text-secondary max-w-2xl mx-auto leading-relaxed text-lg md:text-xl">
             {t.projects.description}
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-8">
+        <div className="grid sm:grid-cols-2 gap-6 md:gap-8">
           {projects.map((project, index) => (
             <motion.div
               key={project.id}
@@ -57,7 +57,7 @@ export function Projects() {
                       {project.title}
                     </p>
                     <span
-                      className={`inline-block mt-2 px-3 py-1 text-xs font-medium rounded-full border ${
+                      className={`inline-block mt-3 px-3 py-1 text-xs font-medium rounded-full border ${
                         statusColors[project.status]
                       }`}
                     >
@@ -72,7 +72,7 @@ export function Projects() {
                     {project.description}
                   </p>
 
-                  <div className="flex flex-wrap gap-3 mb-6">
+                  <div className="flex flex-wrap gap-2.5 mb-6">
                     {project.tags.map((tag) => (
                       <Badge key={tag}>{tag}</Badge>
                     ))}

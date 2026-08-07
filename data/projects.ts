@@ -17,7 +17,7 @@ export const projects: Project[] = [
     id: "nexusops",
     title: "NexusOps",
     description:
-      "AI-powered DevOps Control Center for managing infrastructure, servers, Docker environments, logs, monitoring and automation.",
+      "AI-powered DevOps Control Center — managing infrastructure, servers, Docker, logs, monitoring and automation from one place.",
     longDescription:
       "A comprehensive DevOps platform that combines AI intelligence with infrastructure management. NexusOps provides real-time monitoring, automated deployments, log analysis, and intelligent alerting for modern infrastructure.",
     tags: ["Next.js", "TypeScript", "Docker", "DevOps", "AI"],
@@ -30,7 +30,7 @@ export const projects: Project[] = [
     id: "smg-portfolio",
     title: "SMG Portfolio",
     description:
-      "Personal developer portfolio website representing Saman's technical journey, projects and skills.",
+      "Personal brand website built with Next.js, TypeScript, and Tailwind CSS. Bilingual, RTL-ready, with glassmorphism UI and interactive terminal.",
     longDescription:
       "A premium personal brand website built with Next.js, TypeScript, and Tailwind CSS. Features bilingual support, RTL layout, glassmorphism UI, and interactive terminal component.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
@@ -43,7 +43,7 @@ export const projects: Project[] = [
     id: "server-bot-reporter",
     title: "Server Bot Reporter",
     description:
-      "A read-only Telegram bot for monitoring Linux server health, including CPU, RAM, disk, uptime, and Docker containers.",
+      "Read-only Telegram bot for monitoring Linux servers — CPU, RAM, disk, uptime, and Docker containers at a glance.",
     longDescription:
       "A feature-rich Telegram bot that integrates with monitoring systems to provide real-time alerts, server management commands, and deployment automation directly from Telegram.",
     tags: ["Python", "Docker", "Linux", "Telegram", "Monitoring"],
@@ -55,7 +55,7 @@ export const projects: Project[] = [
     id: "dockerorbit",
     title: "DockerOrbit",
     description:
-      "A friendly, no-nonsense guide to installing and using Docker - in English & Farsi.",
+      "A practical guide to Docker — install, configure, and master containers. Available in English & Farsi.",
     longDescription:
       "A comprehensive Docker guide that covers installation, configuration, and best practices for containerization. Available in both English and Farsi for the global developer community.",
     tags: ["Docker", "Linux", "DevOps", "Documentation"],
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     id: "infrastructure-lab",
     title: "Infrastructure Lab",
     description:
-      "Hands-on infrastructure experiments including Linux servers, virtualization, containers, networking, automation and monitoring.",
+      "Hands-on lab for Linux servers, Docker, Kubernetes, networking, automation, and monitoring experiments.",
     longDescription:
       "A personal lab environment for experimenting with Linux servers, Docker, Kubernetes, virtualization, networking, and monitoring stacks. Designed for hands-on learning and testing.",
     tags: ["Linux", "Docker", "Virtualization", "Cloud"],

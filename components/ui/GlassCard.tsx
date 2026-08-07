@@ -15,14 +15,14 @@ const GlassCard = forwardRef<HTMLDivElement, GlassCardProps>(
         ref={ref}
         className={cn(
           "glass rounded-[var(--radius-md)] relative overflow-hidden",
-          "transition-all duration-300",
-          "shadow-[0_8px_32px_0_rgba(0,0,0,0.25),0_2px_8px_0_rgba(0,0,0,0.15)]",
+          "transition-all duration-300 ease-out",
+          "shadow-[0_8px_32px_0_rgba(0,0,0,0.2),0_2px_8px_0_rgba(0,0,0,0.1)]",
           hover &&
-            "hover:bg-white/8 hover:border-white/12 hover:-translate-y-2 hover:shadow-[0_16px_48px_0_rgba(0,0,0,0.35),0_4px_12px_0_rgba(0,0,0,0.2)]",
+            "hover:bg-white/[0.06] hover:border-white/[0.1] hover:-translate-y-1 hover:shadow-[0_16px_48px_0_rgba(0,0,0,0.3),0_4px_12px_0_rgba(0,0,0,0.15)]",
           {
-            "p-4": padding === "sm",
-            "p-6": padding === "md",
-            "p-8": padding === "lg",
+            "p-5 sm:p-6": padding === "sm",
+            "p-6 sm:p-8": padding === "md",
+            "p-7 sm:p-8 md:p-10": padding === "lg",
           },
           className
         )}

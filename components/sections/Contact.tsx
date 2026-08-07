@@ -48,7 +48,7 @@ export function Contact() {
   const { t } = useLanguage();
 
   return (
-    <section id="contact" className="relative pb-20 md:pb-28 pt-4">
+    <section id="contact" className="relative py-20 md:py-28">
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -58,18 +58,18 @@ export function Contact() {
           className="text-center"
         >
           <div className="max-w-2xl mx-auto">
-            <p className="text-sm text-primary font-medium uppercase tracking-wider mb-5">
+            <p className="text-sm text-primary font-medium uppercase tracking-wider mb-4">
               {t.contact.label}
             </p>
-            <h2 className="text-3xl md:text-5xl font-bold mb-8 text-3d-strong">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-3d-strong">
               {t.contact.title}{" "}
               <span className="gradient-text">{t.contact.titleHighlight}</span>
             </h2>
-            <p className="text-xl text-text-secondary mb-14">
+            <p className="text-lg md:text-xl text-text-secondary mb-12">
               {t.contact.description}
             </p>
 
-            <div className="flex flex-wrap justify-center gap-5">
+            <div className="flex flex-wrap justify-center gap-4 md:gap-5">
               {socialLinks.map((link, index) => (
                 <motion.a
                   key={link.name}
@@ -80,17 +80,17 @@ export function Contact() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className="group glass rounded-[14px] px-10 py-7 flex items-center gap-5 shadow-depth hover:shadow-depth-lg hover:bg-white/8 hover:border-white/12 transition-all duration-300 hover:-translate-y-[2px]"
+                  className="group glass rounded-[14px] px-8 md:px-10 py-6 md:py-7 flex items-center gap-4 shadow-depth hover:shadow-depth-lg hover:bg-white/[0.06] hover:border-white/[0.1] transition-all duration-300 hover:-translate-y-[2px]"
                   aria-label={link.label}
                 >
-                  <link.icon className="w-6 h-6 text-text-secondary group-hover:text-primary transition-colors" />
-                  <span className="text-lg font-medium">{link.name}</span>
+                  <link.icon className="w-5 h-5 md:w-6 md:h-6 text-text-secondary group-hover:text-primary transition-colors" />
+                  <span className="text-base md:text-lg font-medium">{link.name}</span>
                   <ArrowUpRight className="w-4 h-4 text-text-secondary group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </motion.a>
               ))}
             </div>
 
-            <div className="mt-20 pt-10 border-t border-border">
+            <div className="mt-16 md:mt-20 pt-8 border-t border-border">
               <p className="text-sm text-text-secondary">
                 {t.contact.email}{" "}
                 <a
