@@ -6,7 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { products } from "@/data/projects";
+import { projects } from "@/data/projects";
 import { useLanguage } from "@/context/LanguageContext";
 
 const statusColors = {
@@ -15,18 +15,11 @@ const statusColors = {
   planned: "bg-blue-500/15 text-blue-400 border-blue-500/20",
 };
 
-export function Products() {
+export function Projects() {
   const { t } = useLanguage();
-  const nonFeatured = products.filter((p) => !p.featured);
-
-  const getStatusLabel = (status: string) => {
-    if (status === "live") return t.products.statuses.live;
-    if (status === "in-development") return t.products.statuses.inDevelopment;
-    return t.products.statuses.planned;
-  };
 
   return (
-    <section id="products" className="relative">
+    <section id="projects" className="relative py-4">
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -36,80 +29,80 @@ export function Products() {
           className="text-center mb-20"
         >
           <p className="text-sm text-primary font-medium uppercase tracking-wider mb-5">
-            {t.products.label}
+            {t.projects.label}
           </p>
           <h2 className="text-3xl md:text-4xl font-bold mb-8">
-            {t.products.title}{" "}
-            <span className="gradient-text">{t.products.titleHighlight}</span>
+            {t.projects.title}{" "}
+            <span className="gradient-text">{t.projects.titleHighlight}</span>
           </h2>
           <p className="text-text-secondary max-w-2xl mx-auto leading-relaxed text-lg">
-            {t.products.description}
+            {t.projects.description}
           </p>
         </motion.div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-8">
-          {nonFeatured.map((product, index) => (
+          {projects.map((project, index) => (
             <motion.div
-              key={product.id}
+              key={project.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <GlassCard className="h-full flex flex-col">
-                <div className="relative h-52 rounded-[var(--radius-sm)] bg-gradient-to-br from-primary/10 to-accent/10 mb-8 flex items-center justify-center overflow-hidden">
+              <GlassCard className="h-full flex flex-col group hover:border-primary/20 transition-all duration-300">
+                <div className="relative h-52 rounded-[var(--radius-sm)] bg-gradient-to-br from-primary/10 to-accent/10 mb-6 flex items-center justify-center overflow-hidden">
                   <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:20px_20px]" />
                   <div className="relative text-center">
                     <p className="text-2xl font-bold gradient-text">
-                      {product.title}
+                      {project.title}
                     </p>
                     <span
                       className={`inline-block mt-2 px-3 py-1 text-xs font-medium rounded-full border ${
-                        statusColors[product.status]
+                        statusColors[project.status]
                       }`}
                     >
-                      {getStatusLabel(product.status)}
+                      {project.status === "live" ? "Live" : project.status === "in-development" ? "In Development" : "Planned"}
                     </span>
                   </div>
                 </div>
 
                 <div className="flex-1">
-                  <h3 className="text-xl font-bold mb-3">{product.title}</h3>
+                  <h3 className="text-xl font-bold mb-3">{project.title}</h3>
                   <p className="text-sm text-text-secondary leading-relaxed mb-5">
-                    {product.description}
+                    {project.description}
                   </p>
 
-                  <div className="flex flex-wrap gap-3 mb-8">
-                    {product.tags.map((tag) => (
+                  <div className="flex flex-wrap gap-3 mb-6">
+                    {project.tags.map((tag) => (
                       <Badge key={tag}>{tag}</Badge>
                     ))}
                   </div>
                 </div>
 
                 <div className="flex gap-3">
-                  {product.github && (
+                  {project.github && (
                     <a
-                      href={product.github}
+                      href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`View ${product.title} source code on GitHub`}
+                      aria-label={`View ${project.title} source code on GitHub`}
                     >
                       <Button variant="ghost" size="sm">
                         <Github className="me-2 w-4 h-4" />
-                        {t.products.code}
+                        {t.projects.github}
                       </Button>
                     </a>
                   )}
-                  {product.demo && (
+                  {project.demo && (
                     <a
-                      href={product.demo}
+                      href={project.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`View ${product.title} live demo`}
+                      aria-label={`View ${project.title} live demo`}
                     >
                       <Button variant="ghost" size="sm">
                         <ArrowUpRight className="me-2 w-4 h-4" />
-                        {t.products.demo}
+                        {t.projects.live}
                       </Button>
                     </a>
                   )}

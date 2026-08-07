@@ -11,11 +11,24 @@ import { useLanguage } from "@/context/LanguageContext";
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("#home");
   const { locale, t, toggleLanguage } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
+
+      const sections = ["home", "about", "skills", "projects", "journey", "contact"];
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i]);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 120) {
+            setActiveSection(`#${sections[i]}`);
+            break;
+          }
+        }
+      }
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -23,9 +36,10 @@ export function Navbar() {
 
   const navLinks = [
     { label: t.nav.home, href: "#home" },
-    { label: t.nav.products, href: "#products" },
-    { label: t.nav.stack, href: "#stack" },
     { label: t.nav.about, href: "#about" },
+    { label: t.nav.skills, href: "#skills" },
+    { label: t.nav.projects, href: "#projects" },
+    { label: t.nav.journey, href: "#journey" },
     { label: t.nav.contact, href: "#contact" },
   ];
 
@@ -54,16 +68,20 @@ export function Navbar() {
               <p className="text-sm font-semibold text-text leading-tight">
                 {SITE_CONFIG.name}
               </p>
-              <p className="text-xs text-text-secondary">Technology Brand</p>
+              <p className="text-xs text-text-secondary">DevOps & AI</p>
             </div>
           </a>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="px-4 py-2 text-sm text-text-secondary hover:text-text transition-colors duration-200 rounded-[var(--radius-sm)] hover:bg-white/5"
+                className={`px-4 py-2 text-sm rounded-[var(--radius-sm)] transition-all duration-200 ${
+                  activeSection === link.href
+                    ? "text-text bg-white/8"
+                    : "text-text-secondary hover:text-text hover:bg-white/5"
+                }`}
               >
                 {link.label}
               </a>
@@ -121,7 +139,11 @@ export function Navbar() {
                     key={link.href}
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className="px-4 py-3 text-text-secondary hover:text-text hover:bg-white/5 rounded-[var(--radius-sm)] transition-colors"
+                    className={`px-4 py-3 rounded-[var(--radius-sm)] transition-colors ${
+                      activeSection === link.href
+                        ? "text-text bg-white/8"
+                        : "text-text-secondary hover:text-text hover:bg-white/5"
+                    }`}
                   >
                     {link.label}
                   </a>

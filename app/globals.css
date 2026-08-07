@@ -5,14 +5,15 @@
   --color-surface: #111827;
   --color-primary: #3B82F6;
   --color-primary-light: #60A5FA;
-  --color-accent: #8B5CF6;
-  --color-accent-light: #A78BFA;
+  --color-accent: #6366F1;
+  --color-accent-light: #818CF8;
   --color-text: #FFFFFF;
   --color-text-secondary: #94A3B8;
   --color-border: #1E293B;
   --color-border-light: #334155;
 
   --font-geist: "Geist", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
 
   --radius-sm: 12px;
   --radius-md: 18px;
@@ -41,7 +42,6 @@ body {
   overflow-x: hidden;
 }
 
-/* RTL Support */
 html[dir="rtl"] body {
   font-family: "Vazirmatn", var(--font-geist);
 }
@@ -145,8 +145,8 @@ html[dir="rtl"] .gradient-text {
 
 .shadow-accent {
   box-shadow:
-    0 4px 14px 0 rgba(139, 92, 246, 0.25),
-    0 2px 6px 0 rgba(139, 92, 246, 0.15);
+    0 4px 14px 0 rgba(99, 102, 241, 0.25),
+    0 2px 6px 0 rgba(99, 102, 241, 0.15);
 }
 
 .shadow-depth {
@@ -167,7 +167,6 @@ html[dir="rtl"] .gradient-text {
    3D Premium Button System
    ============================================ */
 
-/* Base 3D Button */
 .btn-3d {
   position: relative;
   display: inline-flex;
@@ -189,26 +188,17 @@ html[dir="rtl"] .gradient-text {
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Primary Button - 3D Blue */
 .btn-3d-primary {
   color: #ffffff;
   background: linear-gradient(180deg, #60A5FA 0%, #3B82F6 50%, #2563EB 100%);
   border-radius: 12px;
   padding: 12px 32px;
   min-height: 44px;
-
-  /* 3D Depth Layers */
   box-shadow:
-    /* Bottom solid edge - physical thickness */
     0 4px 0 0 #1D4ED8,
-    /* Soft glow underneath */
     0 6px 20px 0 rgba(59, 130, 246, 0.4),
-    /* Subtle spread */
     0 2px 8px 0 rgba(59, 130, 246, 0.2),
-    /* Inset glossy highlight at top */
     inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
-
-  /* Subtle border for definition */
   border-bottom: none;
 }
 
@@ -216,13 +206,9 @@ html[dir="rtl"] .gradient-text {
   transform: translateY(-2px);
   background: linear-gradient(180deg, #93C5FD 0%, #60A5FA 50%, #3B82F6 100%);
   box-shadow:
-    /* Bottom edge grows with lift */
     0 6px 0 0 #1D4ED8,
-    /* Expanded glow */
     0 10px 30px 0 rgba(59, 130, 246, 0.5),
-    /* Wider spread */
     0 4px 12px 0 rgba(59, 130, 246, 0.3),
-    /* Stronger highlight */
     inset 0 1px 1px 0 rgba(255, 255, 255, 0.3);
 }
 
@@ -230,13 +216,9 @@ html[dir="rtl"] .gradient-text {
   transform: translateY(4px);
   background: linear-gradient(180deg, #3B82F6 0%, #2563EB 50%, #1D4ED8 100%);
   box-shadow:
-    /* Bottom edge disappears - pressed flat */
     0 0 0 0 #1D4ED8,
-    /* Minimal glow */
     0 1px 4px 0 rgba(59, 130, 246, 0.3),
-    /* No spread */
     0 0px 2px 0 rgba(59, 130, 246, 0.15),
-    /* Reduced highlight */
     inset 0 1px 2px 0 rgba(0, 0, 0, 0.1);
   transition-duration: 0.08s;
 }
@@ -246,7 +228,6 @@ html[dir="rtl"] .gradient-text {
   outline-offset: 3px;
 }
 
-/* Secondary Button - 3D Glass */
 .btn-3d-secondary {
   color: #ffffff;
   background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
@@ -256,7 +237,6 @@ html[dir="rtl"] .gradient-text {
   padding: 12px 32px;
   min-height: 44px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-
   box-shadow:
     0 4px 0 0 rgba(0, 0, 0, 0.4),
     0 6px 20px 0 rgba(0, 0, 0, 0.25),
@@ -291,7 +271,6 @@ html[dir="rtl"] .gradient-text {
   outline-offset: 3px;
 }
 
-/* Ghost Button - No 3D depth */
 .btn-3d-ghost {
   color: #94A3B8;
   background: transparent;
@@ -318,7 +297,6 @@ html[dir="rtl"] .gradient-text {
   outline-offset: 3px;
 }
 
-/* Size Variants */
 .btn-3d-sm {
   font-size: 14px;
   padding: 10px 24px;
@@ -381,12 +359,17 @@ html[dir="rtl"] .gradient-text {
     inset 0 1px 2px 0 rgba(0, 0, 0, 0.1);
 }
 
-/* Disabled State */
 .btn-3d:disabled {
   opacity: 0.5;
   cursor: not-allowed;
   transform: none !important;
   box-shadow: none !important;
+}
+
+/* Terminal cursor blink */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
 }
 
 /* Animations */
@@ -410,14 +393,13 @@ html[dir="rtl"] .gradient-text {
   100% { background-position: 200% 0; }
 }
 
-/* Accessibility: Focus states */
+/* Accessibility */
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-/* Skip to content link */
 .skip-link {
   position: absolute;
   top: -40px;
@@ -433,7 +415,6 @@ html[dir="rtl"] .gradient-text {
   top: 0;
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

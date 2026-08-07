@@ -1,4 +1,4 @@
-export interface Product {
+export interface Project {
   id: string;
   title: string;
   description: string;
@@ -12,20 +12,43 @@ export interface Product {
   status: "live" | "in-development" | "planned";
 }
 
-export const products: Product[] = [
+export const projects: Project[] = [
+  {
+    id: "nexusops",
+    title: "NexusOps",
+    description:
+      "AI-powered DevOps Control Center for managing infrastructure, servers, Docker environments, logs, monitoring and automation.",
+    longDescription:
+      "A comprehensive DevOps platform that combines AI intelligence with infrastructure management. NexusOps provides real-time monitoring, automated deployments, log analysis, and intelligent alerting for modern infrastructure.",
+    tags: ["Next.js", "TypeScript", "Docker", "DevOps", "AI"],
+    image: "/images/nexusops.png",
+    github: "https://github.com/SamanQasempour/NexusOps",
+    featured: true,
+    status: "in-development",
+  },
+  {
+    id: "smg-portfolio",
+    title: "SMG Portfolio",
+    description:
+      "Personal developer portfolio website representing Saman's technical journey, projects and skills.",
+    longDescription:
+      "A premium personal brand website built with Next.js, TypeScript, and Tailwind CSS. Features bilingual support, RTL layout, glassmorphism UI, and interactive terminal component.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+    image: "/images/portfolio.png",
+    github: "https://github.com/SamanQasempour/smg-portfolio",
+    demo: "https://samansmg.ir",
+    status: "live",
+  },
   {
     id: "server-bot-reporter",
     title: "Server Bot Reporter",
     description:
       "A read-only Telegram bot for monitoring Linux server health, including CPU, RAM, disk, uptime, and Docker containers.",
     longDescription:
-      "A feature-rich Telegram bot that integrates with monitoring systems to provide real-time alerts, server management commands, and deployment automation directly from Telegram. Built with Python and aiogram for maximum reliability.",
+      "A feature-rich Telegram bot that integrates with monitoring systems to provide real-time alerts, server management commands, and deployment automation directly from Telegram.",
     tags: ["Python", "Docker", "Linux", "Telegram", "Monitoring"],
     image: "/images/server-bot.png",
     github: "https://github.com/samanqasempour/server-bot-reporter",
-    featured: true,
-    architecture:
-      "Python-based microservice with aiogram framework, Docker containerization, and real-time system metrics collection.",
     status: "live",
   },
   {
@@ -41,39 +64,14 @@ export const products: Product[] = [
     status: "live",
   },
   {
-    id: "singbox-vless-reality",
-    title: "SingBox VLESS Reality",
+    id: "infrastructure-lab",
+    title: "Infrastructure Lab",
     description:
-      "A step-by-step guide to setting up a transparent VPN tunnel on Linux using sing-box with VLESS + Reality + gRPC.",
+      "Hands-on infrastructure experiments including Linux servers, virtualization, containers, networking, automation and monitoring.",
     longDescription:
-      "A comprehensive guide for setting up secure VPN tunnels using sing-box with VLESS protocol, Reality encryption, and gRPC transport. Designed for privacy-focused developers.",
-    tags: ["Linux", "VPN", "Security", "Networking"],
-    image: "/images/singbox.png",
-    github: "https://github.com/samanqasempour/singbox-vless-reality-setup",
-    status: "live",
-  },
-  {
-    id: "github-daily-activity",
-    title: "GitHub Daily Activity",
-    description:
-      "Automatically create a daily GitHub contribution on Windows using Git and Task Scheduler.",
-    longDescription:
-      "An automation tool that keeps your GitHub contribution graph green by automatically creating daily commits. Uses Windows Task Scheduler for reliable execution.",
-    tags: ["Shell", "Automation", "Git", "Windows"],
-    image: "/images/github-activity.png",
-    github: "https://github.com/samanqasempour/github-daily-activity",
-    status: "live",
-  },
-  {
-    id: "ice-cooler-3d",
-    title: "Ice Cooler 3D",
-    description:
-      "3D view of ice cooler made with HTML5, CSS3, JavaScript, and Three.js.",
-    longDescription:
-      "An interactive 3D visualization of an ice cooler built with modern web technologies. Demonstrates proficiency in Three.js, 3D modeling, and web-based rendering.",
-    tags: ["HTML5", "CSS3", "JavaScript", "Three.js", "3D"],
-    image: "/images/ice-cooler.png",
-    github: "https://github.com/samanqasempour/Ice-Cooler-3D",
+      "A personal lab environment for experimenting with Linux servers, Docker, Kubernetes, virtualization, networking, and monitoring stacks. Designed for hands-on learning and testing.",
+    tags: ["Linux", "Docker", "Virtualization", "Cloud"],
+    image: "/images/infra-lab.png",
     status: "live",
   },
 ];

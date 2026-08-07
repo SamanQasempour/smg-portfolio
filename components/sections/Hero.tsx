@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Mail } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { SITE_CONFIG, ABOUT } from "@/lib/constants";
+import { Terminal } from "@/components/ui/Terminal";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function Hero() {
@@ -40,19 +40,20 @@ export function Hero() {
               </span>
             </motion.div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-bold leading-[1.1] tracking-tight mb-8 text-3d-strong">
-              {t.hero.title1}{" "}
-              <span className="gradient-text">{t.hero.titleHighlight}</span>
-              <br />
-              {t.hero.title2}
+            <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-bold leading-[1.1] tracking-tight mb-6 text-3d-strong">
+              {t.hero.name}
             </h1>
+
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-semibold mb-6 gradient-text">
+              {t.hero.role}
+            </h2>
 
             <p className="text-lg text-text-secondary max-w-lg mb-12 leading-relaxed">
               {t.hero.description}
             </p>
 
             <div className="flex flex-wrap gap-5">
-              <a href="#products">
+              <a href="#projects">
                 <Button variant="primary" size="lg">
                   {t.hero.cta1}
                   <ArrowRight className="ms-1 w-5 h-5" />
@@ -65,58 +66,14 @@ export function Hero() {
                 </Button>
               </a>
             </div>
-
-            <div className="flex items-center gap-10 mt-14 pt-8 border-t border-border">
-              {ABOUT.stats.map((stat) => (
-                <div key={stat.label}>
-                  <p className="text-2xl font-bold gradient-text text-3d">
-                    {stat.value}
-                  </p>
-                  <p className="text-sm text-text-secondary">{stat.label}</p>
-                </div>
-              ))}
-            </div>
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
-            className="relative hidden lg:block"
           >
-            <div className="relative w-full aspect-square max-w-lg mx-auto">
-              <div className="absolute inset-0 rounded-[var(--radius-lg)] bg-gradient-to-br from-primary/20 to-accent/20 blur-2xl" />
-              <div className="relative glass rounded-[var(--radius-lg)] p-10 h-full flex flex-col justify-center items-center border border-white/10 shadow-depth-lg">
-                <div className="text-6xl mb-8 font-bold gradient-text text-3d-strong">
-                  {SITE_CONFIG.name}
-                </div>
-                <p className="text-text-secondary text-center max-w-xs mb-10">
-                  Engineering reliable systems and digital products
-                </p>
-                <div className="grid grid-cols-2 gap-5 w-full">
-                  <div className="glass rounded-[var(--radius-sm)] p-4 text-center shadow-depth">
-                    <p className="text-lg font-semibold text-primary">5+</p>
-                    <p className="text-xs text-text-secondary">Products</p>
-                  </div>
-                  <div className="glass rounded-[var(--radius-sm)] p-4 text-center shadow-depth">
-                    <p className="text-lg font-semibold text-accent">15+</p>
-                    <p className="text-xs text-text-secondary">
-                      Technologies
-                    </p>
-                  </div>
-                  <div className="glass rounded-[var(--radius-sm)] p-4 text-center shadow-depth">
-                    <p className="text-lg font-semibold text-primary">3+</p>
-                    <p className="text-xs text-text-secondary">
-                      Years Building
-                    </p>
-                  </div>
-                  <div className="glass rounded-[var(--radius-sm)] p-4 text-center shadow-depth">
-                    <p className="text-lg font-semibold text-accent">10+</p>
-                    <p className="text-xs text-text-secondary">Open Source</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <Terminal />
           </motion.div>
         </div>
       </Container>

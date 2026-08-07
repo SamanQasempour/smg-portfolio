@@ -1,24 +1,27 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Server, Code, Brain } from "lucide-react";
-import { Container } from "@/components/ui/Container";
+import { Code, Server, Container, Cloud, BarChart3, Brain } from "lucide-react";
+import { Container as ContainerUI } from "@/components/ui/Container";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { stackCategories } from "@/data/stack";
 import { useLanguage } from "@/context/LanguageContext";
 
 const iconMap: Record<string, React.ElementType> = {
-  Server,
   Code,
+  Server,
+  Container,
+  Cloud,
+  BarChart3,
   Brain,
 };
 
-export function TechStack() {
+export function Skills() {
   const { t } = useLanguage();
 
   return (
-    <section id="stack" className="relative">
-      <Container>
+    <section id="skills" className="relative py-4">
+      <ContainerUI>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -27,18 +30,18 @@ export function TechStack() {
           className="text-center mb-20"
         >
           <p className="text-sm text-primary font-medium uppercase tracking-wider mb-5">
-            {t.stack.label}
+            {t.skills.label}
           </p>
           <h2 className="text-3xl md:text-4xl font-bold mb-8">
-            {t.stack.title}{" "}
-            <span className="gradient-text">{t.stack.titleHighlight}</span>
+            {t.skills.title}{" "}
+            <span className="gradient-text">{t.skills.titleHighlight}</span>
           </h2>
           <p className="text-text-secondary max-w-2xl mx-auto leading-relaxed text-lg">
-            {t.stack.description}
+            {t.skills.description}
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {stackCategories.map((category, index) => {
             const Icon = iconMap[category.icon] || Code;
             return (
@@ -47,25 +50,25 @@ export function TechStack() {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: index * 0.15 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
               >
-                <GlassCard className="h-full" padding="lg">
+                <GlassCard className="h-full group hover:border-primary/20 transition-all duration-300" padding="lg">
                   <div className="flex items-center gap-4 mb-8">
-                    <div className="w-12 h-12 rounded-[var(--radius-sm)] bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-[var(--radius-sm)] bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center group-hover:shadow-brand transition-shadow duration-300">
                       <Icon className="w-5 h-5 text-primary" />
                     </div>
-                    <h3 className="text-lg font-semibold">{category.name}</h3>
+                    <h3 className="text-lg font-semibold">
+                      {t.skills.categories[category.name.toLowerCase() as keyof typeof t.skills.categories] || category.name}
+                    </h3>
                   </div>
-                  <div className="flex flex-wrap gap-4">
+                  <div className="flex flex-wrap gap-3">
                     {category.skills.map((skill) => (
-                      <div
+                      <span
                         key={skill}
-                        className="px-4 py-2 rounded-[var(--radius-sm)] bg-white/5 border border-border hover:border-primary/30 hover:bg-primary/5 transition-all duration-200"
+                        className="px-4 py-2 rounded-[var(--radius-sm)] bg-white/5 border border-border hover:border-primary/30 hover:bg-primary/5 transition-all duration-200 text-sm text-text-secondary hover:text-text"
                       >
-                        <span className="text-sm text-text-secondary hover:text-text transition-colors">
-                          {skill}
-                        </span>
-                      </div>
+                        {skill}
+                      </span>
                     ))}
                   </div>
                 </GlassCard>
@@ -73,7 +76,7 @@ export function TechStack() {
             );
           })}
         </div>
-      </Container>
+      </ContainerUI>
     </section>
   );
 }

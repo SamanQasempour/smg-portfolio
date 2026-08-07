@@ -4,8 +4,8 @@ import { motion } from "framer-motion";
 import { Shield, Zap, Lightbulb, Layers } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { GlassCard } from "@/components/ui/GlassCard";
-
 import { useLanguage } from "@/context/LanguageContext";
+import { ABOUT } from "@/lib/constants";
 
 const iconMap = [Shield, Zap, Lightbulb, Layers];
 
@@ -37,7 +37,7 @@ export function About() {
             {t.about.title}{" "}
             <span className="gradient-text">{t.about.titleHighlight}</span>
           </h2>
-          <p className="text-text-secondary max-w-2xl mx-auto leading-relaxed text-lg">
+          <p className="text-text-secondary max-w-3xl mx-auto leading-relaxed text-lg">
             {t.about.description}
           </p>
         </motion.div>
@@ -76,32 +76,13 @@ export function About() {
           transition={{ duration: 0.6 }}
           className="glass rounded-[var(--radius-lg)] p-10 md:p-14 text-center shadow-depth-lg"
         >
-          <h3 className="text-2xl font-bold mb-6 text-3d">
-            {t.about.whyTitle}{" "}
-            <span className="gradient-text">{t.about.whyHighlight}</span>?
-          </h3>
-          <p className="text-text-secondary max-w-3xl mx-auto leading-relaxed mb-10 text-lg">
-            {t.about.whyDescription}
-          </p>
           <div className="flex flex-wrap justify-center gap-12">
-            <div className="text-center">
-              <p className="text-3xl font-bold gradient-text text-3d">100%</p>
-              <p className="text-sm text-text-secondary">
-                {t.about.stats.focus}
-              </p>
-            </div>
-            <div className="text-center">
-              <p className="text-3xl font-bold gradient-text text-3d">24/7</p>
-              <p className="text-sm text-text-secondary">
-                {t.about.stats.reliability}
-              </p>
-            </div>
-            <div className="text-center">
-              <p className="text-3xl font-bold gradient-text text-3d">Open</p>
-              <p className="text-sm text-text-secondary">
-                {t.about.stats.openSource}
-              </p>
-            </div>
+            {ABOUT.stats.map((stat) => (
+              <div key={stat.label} className="text-center">
+                <p className="text-3xl font-bold gradient-text text-3d">{stat.value}</p>
+                <p className="text-sm text-text-secondary">{stat.label}</p>
+              </div>
+            ))}
           </div>
         </motion.div>
       </Container>

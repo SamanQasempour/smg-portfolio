@@ -10,9 +10,10 @@ export function Footer() {
 
   const navLinks = [
     { label: t.nav.home, href: "#home" },
-    { label: t.nav.products, href: "#products" },
-    { label: t.nav.stack, href: "#stack" },
     { label: t.nav.about, href: "#about" },
+    { label: t.nav.skills, href: "#skills" },
+    { label: t.nav.projects, href: "#projects" },
+    { label: t.nav.journey, href: "#journey" },
     { label: t.nav.contact, href: "#contact" },
   ];
 
@@ -25,7 +26,7 @@ export function Footer() {
               {SITE_CONFIG.name}
             </div>
             <span className="text-sm text-text-secondary">
-              &copy; {currentYear} {SITE_CONFIG.name}. {t.footer.rights}
+              &copy; {currentYear} {SITE_CONFIG.fullName}. {t.footer.rights}
             </span>
           </div>
 

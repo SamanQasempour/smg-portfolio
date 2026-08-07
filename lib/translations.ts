@@ -3,45 +3,24 @@ export type Locale = "en" | "fa";
 export interface Translations {
   nav: {
     home: string;
-    products: string;
-    stack: string;
     about: string;
+    skills: string;
+    projects: string;
+    journey: string;
     contact: string;
   };
   hero: {
     badge: string;
-    title1: string;
-    titleHighlight: string;
-    title2: string;
+    name: string;
+    role: string;
     description: string;
     cta1: string;
     cta2: string;
   };
-  featured: {
-    label: string;
-    serverMonitoring: string;
-    architecture: string;
-    sourceCode: string;
-    liveDemo: string;
-  };
-  products: {
-    label: string;
+  terminal: {
     title: string;
-    titleHighlight: string;
-    description: string;
-    code: string;
-    demo: string;
-    statuses: {
-      live: string;
-      inDevelopment: string;
-      planned: string;
-    };
-  };
-  stack: {
-    label: string;
-    title: string;
-    titleHighlight: string;
-    description: string;
+    prompt: string;
+    placeholder: string;
   };
   about: {
     label: string;
@@ -54,14 +33,47 @@ export interface Translations {
       innovation: { title: string; description: string };
       simplicity: { title: string; description: string };
     };
-    whyTitle: string;
-    whyHighlight: string;
-    whyDescription: string;
     stats: {
-      focus: string;
-      reliability: string;
+      projects: string;
+      technologies: string;
+      experience: string;
       openSource: string;
     };
+  };
+  skills: {
+    label: string;
+    title: string;
+    titleHighlight: string;
+    description: string;
+    categories: {
+      programming: string;
+      backend: string;
+      devops: string;
+      cloud: string;
+      monitoring: string;
+      ai: string;
+    };
+  };
+  projects: {
+    label: string;
+    title: string;
+    titleHighlight: string;
+    description: string;
+    github: string;
+    live: string;
+  };
+  infrastructure: {
+    label: string;
+    title: string;
+    titleHighlight: string;
+    description: string;
+  };
+  journey: {
+    label: string;
+    title: string;
+    titleHighlight: string;
+    description: string;
+    current: string;
   };
   contact: {
     label: string;
@@ -81,55 +93,32 @@ export interface Translations {
 export const en: Translations = {
   nav: {
     home: "Home",
-    products: "Products",
-    stack: "Stack",
     about: "About",
+    skills: "Skills",
+    projects: "Projects",
+    journey: "Journey",
     contact: "Contact",
   },
   hero: {
-    badge: "Building the future of technology",
-    title1: "Building",
-    titleHighlight: "Reliable Systems",
-    title2: "and Digital Products.",
+    badge: "DevOps Engineer & AI Developer",
+    name: "Saman Qasempour",
+    role: "DevOps Engineer & AI Developer",
     description:
-      "SMG is a technology brand focused on infrastructure, automation, and modern digital products. We engineer systems that work.",
-    cta1: "View Products",
-    cta2: "Contact Us",
+      "Building scalable infrastructure, automation systems and AI-powered solutions.",
+    cta1: "View Projects",
+    cta2: "Get in Touch",
   },
-  featured: {
-    label: "Featured Product",
-    serverMonitoring: "Server Monitoring Bot",
-    architecture: "Architecture",
-    sourceCode: "Source Code",
-    liveDemo: "Live Demo",
-  },
-  products: {
-    label: "Products",
-    title: "Built with",
-    titleHighlight: "Purpose",
-    description:
-      "Real products that solve real problems. Each product is engineered for reliability, performance, and scale.",
-    code: "Code",
-    demo: "Demo",
-    statuses: {
-      live: "Live",
-      inDevelopment: "In Development",
-      planned: "Planned",
-    },
-  },
-  stack: {
-    label: "Tech Stack",
-    title: "Technologies We",
-    titleHighlight: "Work With",
-    description:
-      "A curated collection of technologies and tools we use to build reliable, scalable systems and modern applications.",
+  terminal: {
+    title: "Terminal",
+    prompt: "saman@smg:~$",
+    placeholder: "Type a command...",
   },
   about: {
-    label: "About Us",
-    title: "Engineering the",
-    titleHighlight: "Future of Infrastructure",
+    label: "About Me",
+    title: "Passionate about",
+    titleHighlight: "DevOps & AI",
     description:
-      "Building reliable systems and modern technology products that make a real difference. SMG is engineering the future of infrastructure.",
+      "Saman Qasempour is a developer passionate about DevOps, Artificial Intelligence, and modern software infrastructure. He builds reliable systems using Linux, Docker, automation tools, cloud technologies, and modern programming frameworks.",
     values: {
       engineering: {
         title: "Engineering Excellence",
@@ -148,22 +137,59 @@ export const en: Translations = {
         description: "Complex problems deserve simple, elegant solutions.",
       },
     },
-    whyTitle: "Why",
-    whyHighlight: "SMG",
-    whyDescription:
-      "We believe in building technology that matters. Every product is engineered with precision, every system is designed for reliability, and every solution is crafted for scale. This is not just engineering — this is building the future.",
     stats: {
-      focus: "Engineering Focus",
-      reliability: "System Reliability",
-      openSource: "Source First",
+      projects: "Projects",
+      technologies: "Technologies",
+      experience: "Years Experience",
+      openSource: "Open Source",
     },
   },
+  skills: {
+    label: "Skills",
+    title: "Technologies I",
+    titleHighlight: "Work With",
+    description:
+      "A curated collection of technologies and tools I use to build reliable, scalable systems and modern applications.",
+    categories: {
+      programming: "Programming",
+      backend: "Backend",
+      devops: "DevOps",
+      cloud: "Cloud",
+      monitoring: "Monitoring",
+      ai: "AI",
+    },
+  },
+  projects: {
+    label: "Projects",
+    title: "Featured",
+    titleHighlight: "Projects",
+    description:
+      "Real projects that solve real problems. Each project is engineered for reliability, performance, and scale.",
+    github: "GitHub",
+    live: "Live",
+  },
+  infrastructure: {
+    label: "Infrastructure Lab",
+    title: "SMG",
+    titleHighlight: "Infrastructure Lab",
+    description:
+      "A personal lab environment for experimenting with servers, containers, orchestration, monitoring, and local AI models.",
+  },
+  journey: {
+    label: "Journey",
+    title: "My",
+    titleHighlight: "Journey",
+    description:
+      "A timeline of growth, learning, and building — from first lines of code to engineering scalable infrastructure.",
+    current: "Building products & improving engineering skills",
+  },
   contact: {
-    label: "Get In Touch",
-    title: "Ready to build",
-    titleHighlight: "something?",
-    description: "Let's connect and build the future together.",
-    email: "Or email us directly at",
+    label: "Contact",
+    title: "Let's build",
+    titleHighlight: "something amazing",
+    description:
+      "Have a project in mind? Let's connect and build the future together.",
+    email: "Or email me directly at",
     emailLabel: "Send email",
   },
   footer: {
@@ -176,55 +202,32 @@ export const en: Translations = {
 export const fa: Translations = {
   nav: {
     home: "خانه",
-    products: "محصولات",
-    stack: "تکنولوژی",
-    about: "درباره ما",
+    about: "درباره من",
+    skills: "مهارت‌ها",
+    projects: "پروژه‌ها",
+    journey: "سفر",
     contact: "تماس",
   },
   hero: {
-    badge: "ساختن آینده فناوری",
-    title1: "ساختن",
-    titleHighlight: "سیستم‌های قابل اعتماد",
-    title2: "و محصولات دیجیتال.",
+    badge: "مهندس DevOps و توسعه‌دهنده AI",
+    name: "Saman Qasempour",
+    role: "مهندس DevOps و توسعه‌دهنده AI",
     description:
-      "SMG یک برند فناوری است که بر زیرساخت، اتوماسیون و محصولات دیجیتال مدرن تمرکز دارد. ما سیستم‌هایی می‌سازیم که کار می‌کنند.",
-    cta1: "مشاهده محصولات",
-    cta2: "تماس با ما",
+      "ساختن زیرساخت مقیاس‌پذیر، سیستم‌های اتوماسیون و راه‌حل‌های مبتنی بر هوش مصنوعی.",
+    cta1: "مشاهده پروژه‌ها",
+    cta2: "ارتباط با من",
   },
-  featured: {
-    label: "محصول ویژه",
-    serverMonitoring: "بات مانیتورینگ سرور",
-    architecture: "معماری",
-    sourceCode: "کد منبع",
-    liveDemo: "نسخه زنده",
-  },
-  products: {
-    label: "محصولات",
-    title: "ساخته شده با",
-    titleHighlight: "هدف",
-    description:
-      "محصولات واقعی که مشکلات واقعی را حل می‌کنند. هر محصول برای قابلیت اطمینان، عملکرد و مقیاس‌پذیری طراحی شده است.",
-    code: "کد",
-    demo: "نسخه نمایشی",
-    statuses: {
-      live: "فعال",
-      inDevelopment: "در حال توسعه",
-      planned: "برنامه‌ریزی شده",
-    },
-  },
-  stack: {
-    label: "تکنولوژی‌ها",
-    title: "تکنولوژی‌هایی که",
-    titleHighlight: "با آنها کار می‌کنیم",
-    description:
-      "مجموعه‌ای گزیده از تکنولوژی‌ها و ابزارهایی که برای ساخت سیستم‌های قابل اعتماد و مقیاس‌پذیر استفاده می‌کنیم.",
+  terminal: {
+    title: "ترمینال",
+    prompt: "saman@smg:~$",
+    placeholder: "دستوری تایپ کنید...",
   },
   about: {
-    label: "درباره ما",
-    title: "مهندسی",
-    titleHighlight: "آینده زیرساخت",
+    label: "درباره من",
+    title: "علاقه‌مند به",
+    titleHighlight: "DevOps و AI",
     description:
-      "ساختن سیستم‌های قابل اعتماد و محصولات فناوری مدرن که تفاوت واقعی ایجاد می‌کنند. SMG در حال مهندسی آینده زیرساخت است.",
+      "سaman قاسمپور توسعه‌دهنده‌ای علاقه‌مند به DevOps، هوش مصنوعی و زیرساخت نرم‌افزار مدرن است. او سیستم‌های قابل اعتمادی با استفاده از لینوکس، داکر، ابزارهای اتوماسیون، تکنولوژی‌های ابری و فریم‌ورک‌های مدرن برنامه‌نویسی می‌سازد.",
     values: {
       engineering: {
         title: "برتری مهندسی",
@@ -243,21 +246,58 @@ export const fa: Translations = {
         description: "مشکلات پیچیده شایسته راه‌حل‌های ساده و ظریف هستند.",
       },
     },
-    whyTitle: "چرا",
-    whyHighlight: "SMG",
-    whyDescription:
-      "ما به ساختن فناوری‌ای که اهمیت دارد باور داریم. هر محصول با دقت مهندسی شده، هر سیستم برای قابلیت اطمینان طراحی شده و هر راه‌حل برای مقیاس ساخته شده است. این فقط مهندسی نیست — این ساختن آینده است.",
     stats: {
-      focus: "تمرکز مهندسی",
-      reliability: "قابلیت اطمینان سیستم",
-      openSource: "اول سورس باز",
+      projects: "پروژه‌ها",
+      technologies: "تکنولوژی‌ها",
+      experience: "سال تجربه",
+      openSource: "سورس باز",
     },
   },
+  skills: {
+    label: "مهارت‌ها",
+    title: "تکنولوژی‌هایی که",
+    titleHighlight: "با آنها کار می‌کنم",
+    description:
+      "مجموعه‌ای گزیده از تکنولوژی‌ها و ابزارهایی که برای ساخت سیستم‌های قابل اعتماد و مقیاس‌پذیر استفاده می‌کنم.",
+    categories: {
+      programming: "برنامه‌نویسی",
+      backend: "بک‌اند",
+      devops: "دواپس",
+      cloud: "ابر",
+      monitoring: "مانیتورینگ",
+      ai: "هوش مصنوعی",
+    },
+  },
+  projects: {
+    label: "پروژه‌ها",
+    title: "پروژه‌های",
+    titleHighlight: "ویژه",
+    description:
+      "پروژه‌های واقعی که مشکلات واقعی را حل می‌کنند. هر پروژه برای قابلیت اطمینان، عملکرد و مقیاس مهندسی شده است.",
+    github: "گیت‌هاب",
+    live: "زنده",
+  },
+  infrastructure: {
+    label: "آزمایشگاه زیرساخت",
+    title: "آزمایشگاه",
+    titleHighlight: "زیرساخت SMG",
+    description:
+      "محیط آزمایشگاهی شخصی برای آزمایش با سرورها، کانتینرها، اورکستریشن، مانیتورینگ و مدل‌های هوش مصنوعی محلی.",
+  },
+  journey: {
+    label: "سفر",
+    title: "سفر",
+    titleHighlight: "من",
+    description:
+      "زمانبندی رشد، یادگیری و ساختن — از اولین خطوط کد تا مهندسی زیرساخت مقیاس‌پذیر.",
+    current: "ساختن محصولات و بهبود مهارت‌های مهندسی",
+  },
   contact: {
-    label: "ارتباط با ما",
-    title: "آماده‌اید بسازید",
-    titleHighlight: "چیزی؟",
-    description: "بیایید متصل شویم و آینده را با هم بسازیم.",
+    label: "تماس",
+    title: "بیایید با هم",
+    titleHighlight: "چیزی شگفت‌انگیز بسازیم",
+    description:
+      "پروژه‌ای در ذهن دارید؟ بیایید متصل شویم و آینده را با هم بسازیم.",
     email: "یا مستقیماً ایمیل بزنید",
     emailLabel: "ارسال ایمیل",
   },

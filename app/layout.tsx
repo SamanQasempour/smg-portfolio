@@ -11,17 +11,27 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: SITE_CONFIG.title,
-  description: SITE_CONFIG.description,
+  title: {
+    default: "Saman Qasempour | DevOps Engineer & AI Developer",
+    template: "%s | SMG",
+  },
+  description:
+    "Personal portfolio of Saman Qasempour — DevOps Engineer & AI Developer building scalable infrastructure, automation systems, and AI-powered solutions.",
   keywords: [
+    "Saman Qasempour",
     "SMG",
-    "Technology Brand",
-    "DevOps",
+    "DevOps Engineer",
+    "AI Developer",
+    "Full Stack Developer",
+    "Linux",
+    "Docker",
+    "Kubernetes",
     "Infrastructure",
     "Automation",
-    "Software Development",
-    "Digital Products",
-    "Saman Qasempour",
+    "Python",
+    "TypeScript",
+    "Cloud",
+    "AWS",
   ],
   authors: [{ name: SITE_CONFIG.fullName }],
   creator: SITE_CONFIG.fullName,
@@ -30,22 +40,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_CONFIG.url,
-    title: SITE_CONFIG.title,
-    description: SITE_CONFIG.description,
+    title: "Saman Qasempour | DevOps Engineer & AI Developer",
+    description:
+      "Building scalable infrastructure, automation systems and AI-powered solutions.",
     siteName: SITE_CONFIG.name,
     images: [
       {
         url: SITE_CONFIG.ogImage,
         width: 1200,
         height: 630,
-        alt: `${SITE_CONFIG.name} - Technology Brand`,
+        alt: "Saman Qasempour - DevOps Engineer & AI Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_CONFIG.title,
-    description: SITE_CONFIG.description,
+    title: "Saman Qasempour | DevOps Engineer & AI Developer",
+    description:
+      "Building scalable infrastructure, automation systems and AI-powered solutions.",
     images: [SITE_CONFIG.ogImage],
   },
   robots: {
@@ -71,7 +83,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap"
           rel="stylesheet"
         />
         <script
@@ -82,7 +94,7 @@ export default function RootLayout({
               "@type": "Person",
               name: SITE_CONFIG.fullName,
               url: SITE_CONFIG.url,
-              jobTitle: "Founder & Engineer",
+              jobTitle: "DevOps Engineer & AI Developer",
               worksFor: {
                 "@type": "Organization",
                 name: SITE_CONFIG.name,
@@ -104,7 +116,7 @@ export default function RootLayout({
               "@type": "WebSite",
               name: SITE_CONFIG.name,
               url: SITE_CONFIG.url,
-              description: SITE_CONFIG.description,
+              description: metadata.description,
               publisher: {
                 "@type": "Organization",
                 name: SITE_CONFIG.name,

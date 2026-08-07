@@ -1,24 +1,26 @@
 export const SITE_CONFIG = {
   name: "SMG",
   fullName: "Saman Qasempour",
-  title: "SMG | Building the Future of Technology",
+  title: "Saman Qasempour | DevOps Engineer & AI Developer",
   description:
-    "SMG is a technology brand focused on building reliable systems, DevOps automation, and modern digital products. Engineering the future of infrastructure.",
+    "Personal portfolio of Saman Qasempour — DevOps Engineer & AI Developer building scalable infrastructure, automation systems, and AI-powered solutions.",
   url: "https://samansmg.ir",
   ogImage: "/og-image.png",
-  email: "hello@samansmg.ir",
+  email: "samann1389@gmail.com",
   links: {
     github: "https://github.com/SamanQasempour",
     linkedin: "https://linkedin.com/in/samansmg",
     instagram: "https://instagram.com/saman_s.m.g",
+    telegram: "https://t.me/Saman_Qasempour",
   },
 } as const;
 
 export const NAV_LINKS = [
   { label: "Home", href: "#home" },
-  { label: "Products", href: "#products" },
-  { label: "Stack", href: "#stack" },
   { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Journey", href: "#journey" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
@@ -27,8 +29,8 @@ export const COLORS = {
   surface: "#111827",
   primary: "#3B82F6",
   primaryLight: "#60A5FA",
-  accent: "#8B5CF6",
-  accentLight: "#A78BFA",
+  accent: "#6366F1",
+  accentLight: "#818CF8",
   text: "#FFFFFF",
   textSecondary: "#94A3B8",
   border: "#1E293B",
@@ -37,7 +39,7 @@ export const COLORS = {
 
 export const ABOUT = {
   mission:
-    "Building reliable systems and modern technology products that make a real difference. SMG is engineering the future of infrastructure.",
+    "Saman Qasempour is a developer passionate about DevOps, Artificial Intelligence, and modern software infrastructure. He builds reliable systems using Linux, Docker, automation tools, cloud technologies, and modern programming frameworks.",
   values: [
     {
       title: "Engineering Excellence",
@@ -57,9 +59,44 @@ export const ABOUT = {
     },
   ],
   stats: [
-    { label: "Products", value: "5+" },
-    { label: "Technologies", value: "20+" },
-    { label: "Experience", value: "2+" },
+    { label: "Projects", value: "8+" },
+    { label: "Technologies", value: "25+" },
+    { label: "Experience", value: "3+" },
     { label: "Open Source", value: "8" },
   ],
 } as const;
+
+export const TERMINAL_COMMANDS: Record<string, string[]> = {
+  whoami: ["Saman Qasempour", "Role: DevOps Engineer & AI Developer", "Stack: Linux, Docker, Python, AI, Cloud", "Status: Building systems"],
+  ls: ["projects/", "docker/", "linux/", "ai/", "cloud/"],
+  status: ["All systems operational ✓", "Uptime: 99.9%", "Active projects: 3", "Last deploy: today"],
+  help: ["Available commands:", "  whoami   - About me", "  ls       - List directories", "  status   - System status", "  skills   - Show tech stack", "  help     - Show this help"],
+  skills: ["Linux, Docker, Kubernetes", "Python, TypeScript, Bash", "AWS, Terraform, Ansible", "Prometheus, Grafana", "AI: Ollama, Local LLMs"],
+};
+
+export const JOURNEY = [
+  {
+    year: "2024",
+    title: "Started Programming Journey",
+    description: "Began exploring programming, web development, and modern frameworks.",
+  },
+  {
+    year: "2025",
+    title: "Linux & Server Exploration",
+    description: "Dived deep into Linux systems, server management, networking, and Docker containerization.",
+  },
+  {
+    year: "2026",
+    title: "DevOps & AI Development",
+    description: "Building infrastructure automation, CI/CD pipelines, and AI-powered applications.",
+  },
+] as const;
+
+export const INFRASTRUCTURE_LAB = [
+  { icon: "Monitor", label: "Linux Servers" },
+  { icon: "Container", label: "Docker Environment" },
+  { icon: "Network", label: "Kubernetes" },
+  { icon: "BarChart3", label: "Monitoring Stack" },
+  { icon: "Brain", label: "Local AI Models" },
+  { icon: "Settings", label: "Automation" },
+] as const;

@@ -22,25 +22,25 @@ const socialLinks = [
     name: "GitHub",
     icon: Github,
     href: SITE_CONFIG.links.github,
-    label: "View SMG on GitHub",
+    label: "View Saman on GitHub",
   },
   {
     name: "Telegram",
     icon: TelegramIcon,
-    href: "https://t.me/Saman_Qasempour",
+    href: SITE_CONFIG.links.telegram,
     label: "Contact on Telegram",
   },
   {
     name: "LinkedIn",
     icon: Linkedin,
     href: SITE_CONFIG.links.linkedin,
-    label: "Connect with SMG on LinkedIn",
+    label: "Connect on LinkedIn",
   },
   {
     name: "Instagram",
     icon: Instagram,
     href: SITE_CONFIG.links.instagram,
-    label: "Follow SMG on Instagram",
+    label: "Follow on Instagram",
   },
 ];
 
@@ -48,7 +48,7 @@ export function Contact() {
   const { t } = useLanguage();
 
   return (
-    <section id="contact" className="relative pb-20 md:pb-28">
+    <section id="contact" className="relative pb-20 md:pb-28 pt-4">
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -94,11 +94,11 @@ export function Contact() {
               <p className="text-sm text-text-secondary">
                 {t.contact.email}{" "}
                 <a
-                  href="mailto:samann1389@gmail.com"
+                  href={`mailto:${SITE_CONFIG.email}`}
                   className="text-primary hover:text-primary-light transition-colors underline underline-offset-4"
                   aria-label={t.contact.emailLabel}
                 >
-                  samann1389@gmail.com
+                  {SITE_CONFIG.email}
                 </a>
               </p>
             </div>
