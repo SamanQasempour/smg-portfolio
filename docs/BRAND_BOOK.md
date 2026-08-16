@@ -7,7 +7,7 @@
 | **Owner** | Saman Qasempour |
 | **Brand** | SMG |
 | **Website** | samansmg.ir |
-| **Status** | Active |
+| **Status** | Active/done |
 | **Last Updated** | 2026-08-07 |
 | **Depends On** | PRD.md, PRODUCT_STRATEGY.md |
 | **References** | Vercel, Linear |
