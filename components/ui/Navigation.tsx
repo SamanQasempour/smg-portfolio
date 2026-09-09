@@ -8,7 +8,7 @@ import {
   useTransform,
   useSpring,
 } from "framer-motion";
-import { Home, User, Terminal, Briefcase, Mail, Globe } from "lucide-react";
+import { Home, User, Terminal, Briefcase, Mail, Globe, Map } from "lucide-react";
 import { NAV_LINKS } from "@/lib/constants";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -17,6 +17,7 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   about: User,
   skills: Terminal,
   projects: Briefcase,
+  journey: Map,
   contact: Mail,
 };
 
@@ -25,7 +26,15 @@ const SPRING = { stiffness: 420, damping: 34, mass: 0.75 } as const;
 export function Navigation() {
   const [active, setActive] = useState("#home");
   const [hovered, setHovered] = useState<string | null>(null);
-  const { locale, toggleLanguage } = useLanguage();
+  const { locale, t, toggleLanguage } = useLanguage();
+  const navLabels: Record<string, string> = {
+    home: t.nav.home,
+    about: t.nav.about,
+    skills: t.nav.skills,
+    projects: t.nav.projects,
+    journey: t.nav.journey,
+    contact: t.nav.contact,
+  };
   const tooltipTimeout = useRef<ReturnType<typeof setTimeout>>(null);
 
   const { scrollY } = useScroll();
@@ -143,7 +152,7 @@ export function Navigation() {
                 onMouseEnter={() => handleHoverStart(link.id)}
                 onMouseLeave={handleHoverEnd}
                 className="relative flex items-center justify-center w-11 h-11 rounded-full cursor-pointer transition-colors duration-200"
-                aria-label={link.label}
+                aria-label={navLabels[link.id]}
                 aria-current={isActive ? "page" : undefined}
                 tabIndex={0}
                 onKeyDown={(e) => {
@@ -207,7 +216,7 @@ export function Navigation() {
                 transform: "translateX(-50%)",
               }}
             >
-              {NAV_LINKS.find((l) => l.id === hovered)?.label}
+              {hovered ? navLabels[hovered] : ""}
             </motion.div>
           )}
         </AnimatePresence>
@@ -257,7 +266,7 @@ export function Navigation() {
                 onMouseEnter={() => handleHoverStart(link.id)}
                 onMouseLeave={handleHoverEnd}
                 className="relative flex items-center justify-center w-11 h-11 rounded-full cursor-pointer transition-colors duration-200"
-                aria-label={link.label}
+                aria-label={navLabels[link.id]}
                 aria-current={isActive ? "page" : undefined}
                 tabIndex={0}
                 onKeyDown={(e) => {
@@ -321,7 +330,7 @@ export function Navigation() {
                 transform: "translateX(-50%)",
               }}
             >
-              {NAV_LINKS.find((l) => l.id === hovered)?.label}
+              {hovered ? navLabels[hovered] : ""}
             </motion.div>
           )}
         </AnimatePresence>

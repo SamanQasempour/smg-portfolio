@@ -25,12 +25,19 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const saved = localStorage.getItem("smg-lang") as Locale | null;
     if (saved === "en" || saved === "fa") {
       setLocale(saved);
+      return;
+    }
+
+    const browserLocale = navigator.language.toLowerCase();
+    if (browserLocale.startsWith("fa") || browserLocale.startsWith("ar")) {
+      setLocale("fa");
     }
   }, []);
 
   useEffect(() => {
     document.documentElement.dir = locale === "fa" ? "rtl" : "ltr";
     document.documentElement.lang = locale;
+    document.documentElement.dataset.locale = locale;
     localStorage.setItem("smg-lang", locale);
   }, [locale]);
 

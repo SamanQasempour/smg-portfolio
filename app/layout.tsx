@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Geist, JetBrains_Mono, Vazirmatn } from "next/font/google";
 import { SITE_CONFIG } from "@/lib/constants";
 import { LanguageProvider } from "@/context/LanguageContext";
 import "./globals.css";
@@ -10,13 +10,25 @@ const geist = Geist({
   display: "swap",
 });
 
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
+const vazirmatn = Vazirmatn({
+  subsets: ["arabic"],
+  variable: "--font-vazirmatn",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "Saman Qasempour | DevOps Engineer & AI Developer",
+    default: "SMG | Reliable Systems & Digital Products",
     template: "%s | SMG",
   },
   description:
-    "Personal portfolio of Saman Qasempour — DevOps Engineer & AI Developer building scalable infrastructure, automation systems, and AI-powered solutions.",
+    "SMG builds reliable infrastructure, automation systems, and AI-powered digital products.",
   keywords: [
     "Saman Qasempour",
     "SMG",
@@ -43,24 +55,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_CONFIG.url,
-    title: "Saman Qasempour | DevOps Engineer & AI Developer",
+    title: "SMG | Reliable Systems & Digital Products",
     description:
-      "Building scalable infrastructure, automation systems, and AI-powered solutions.",
+      "Building reliable infrastructure, automation systems, and AI-powered digital products.",
     siteName: SITE_CONFIG.name,
     images: [
       {
         url: SITE_CONFIG.ogImage,
         width: 1200,
         height: 630,
-        alt: "Saman Qasempour - DevOps Engineer & AI Developer",
+        alt: "SMG - Reliable systems and digital products",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Saman Qasempour | DevOps Engineer & AI Developer",
+    title: "SMG | Reliable Systems & Digital Products",
     description:
-      "Building scalable infrastructure, automation systems, and AI-powered solutions.",
+      "Building reliable infrastructure, automation systems, and AI-powered digital products.",
     images: [SITE_CONFIG.ogImage],
   },
   robots: {
@@ -82,13 +94,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" dir="ltr" className={geist.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      dir="ltr"
+      className={`${geist.variable} ${jetBrainsMono.variable} ${vazirmatn.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -98,7 +111,7 @@ export default function RootLayout({
               name: SITE_CONFIG.fullName,
               url: SITE_CONFIG.url,
               jobTitle: "DevOps Engineer & AI Developer",
-              description: "Building reliable infrastructure, automation systems, and AI-powered tools.",
+              description: "Building reliable infrastructure, automation systems, and AI-powered digital products.",
               knowsAbout: [
                 "DevOps",
                 "Linux",

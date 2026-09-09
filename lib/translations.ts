@@ -21,6 +21,10 @@ export interface Translations {
     title: string;
     prompt: string;
     placeholder: string;
+    welcome: string;
+    helpHint: string;
+    commandNotFound: string;
+    commands: Record<string, string[]>;
   };
   about: {
     label: string;
@@ -55,6 +59,7 @@ export interface Translations {
       monitoring: string;
       ai: string;
     };
+    items: Record<string, string>;
   };
   focus: {
     label: string;
@@ -112,12 +117,27 @@ export interface Translations {
     description: string;
     github: string;
     live: string;
+    statuses: {
+      live: string;
+      inDevelopment: string;
+      planned: string;
+    };
+    titles: Record<string, string>;
+    descriptions: Record<string, string>;
   };
   infrastructure: {
     label: string;
     title: string;
     titleHighlight: string;
     description: string;
+    items: string[];
+    liveMap: string;
+    hoverNode: string;
+    operational: string;
+    services: string;
+    uptime: string;
+    edgeSynced: string;
+    nodes: string[];
   };
   journey: {
     label: string;
@@ -125,6 +145,8 @@ export interface Translations {
     titleHighlight: string;
     description: string;
     current: string;
+    now: string;
+    timeline: Array<{ year: string; title: string; description: string }>;
     goalsTitle: string;
     goals: {
       shortTerm: { title: string; description: string };
@@ -170,6 +192,16 @@ export const en: Translations = {
     title: "Terminal",
     prompt: "saman@smg:~$",
     placeholder: "Type a command...",
+    welcome: "Welcome to SMG Terminal",
+    helpHint: 'Type "help" for available commands.',
+    commandNotFound: 'command not found: {command}. Type "help" for available commands.',
+    commands: {
+      whoami: ["Saman Qasempour", "Role: DevOps Engineer & AI Developer", "Stack: Linux, Docker, Python, AI, Cloud", "Status: Building systems"],
+      ls: ["projects/", "docker/", "linux/", "ai/", "cloud/"],
+      status: ["All systems operational ✓", "Uptime: 99.9%", "Active projects: 3", "Last deploy: today"],
+      help: ["Available commands:", "  whoami   - About me", "  ls       - List directories", "  status   - System status", "  skills   - Show tech stack", "  help     - Show this help"],
+      skills: ["Linux, Docker, Kubernetes", "Python, TypeScript, Bash", "AWS, Terraform, Ansible", "Prometheus, Grafana", "AI: Ollama, Local LLMs"],
+    },
   },
   about: {
     label: "About Me",
@@ -227,6 +259,7 @@ export const en: Translations = {
       monitoring: "Monitoring",
       ai: "AI",
     },
+    items: {},
   },
   focus: {
     label: "Focus Areas",
@@ -329,6 +362,13 @@ export const en: Translations = {
       "Real projects that solve real problems. Each project is built with purpose — to learn, to automate, or to make something work better.",
     github: "Source",
     live: "Live",
+    statuses: {
+      live: "Live",
+      inDevelopment: "In Development",
+      planned: "Planned",
+    },
+    titles: {},
+    descriptions: {},
   },
   infrastructure: {
     label: "Infrastructure Lab",
@@ -336,6 +376,14 @@ export const en: Translations = {
     titleHighlight: "Infrastructure Lab",
     description:
       "A personal lab environment for experimenting with servers, containers, orchestration, monitoring, and local AI models.",
+    items: ["Linux Servers", "Docker Environment", "Kubernetes", "Monitoring Stack", "Local AI Models", "Automation"],
+    liveMap: "SMG / LIVE MAP",
+    hoverNode: "Hover a node to inspect",
+    operational: "Operational",
+    services: "services",
+    uptime: "uptime",
+    edgeSynced: "Edge synced",
+    nodes: ["Linux Core", "Docker Runtime", "Kubernetes", "Observability", "Local AI"],
   },
   journey: {
     label: "Journey",
@@ -344,6 +392,12 @@ export const en: Translations = {
     description:
       "A timeline of growth, learning, and building — from first lines of code to engineering scalable infrastructure.",
     current: "Building products & improving engineering skills",
+    now: "Now",
+    timeline: [
+      { year: "2024", title: "Started Programming Journey", description: "Began exploring programming, web development, and modern frameworks." },
+      { year: "2025", title: "Linux & Server Exploration", description: "Dived deep into Linux systems, server management, networking, and Docker containerization." },
+      { year: "2026", title: "DevOps & AI Development", description: "Building infrastructure automation, CI/CD pipelines, and AI-powered applications." },
+    ],
     goalsTitle: "Where I'm Heading",
     goals: {
       shortTerm: {
@@ -390,90 +444,108 @@ export const fa: Translations = {
     contact: "تماس",
   },
   hero: {
-    badge: "مهندس DevOps و توسعه‌دهنده AI",
+    badge: "مهندس دواپس و توسعه‌دهنده هوش مصنوعی",
     name: "Saman Qasempour",
-    role: "مهندس DevOps و توسعه‌دهنده AI",
+    role: "مهندس دواپس و توسعه‌دهنده هوش مصنوعی",
     description:
-      "زیرساخت قابل اعتماد، سیستم‌های اتوماسیون و ابزارهای مبتنی بر هوش مصنوعی می‌سازم. علاقه‌مند به لینوکس، داکر و هوشمندتر کردن تکنولوژی.",
-    cta1: "مشاهده کارهای من",
-    cta2: "بیایید در ارتباط باشیم",
+      "من زیرساخت‌های قابل‌اعتماد، سیستم‌های اتوماسیون و ابزارهای مبتنی بر هوش مصنوعی می‌سازم. به لینوکس، داکر و تبدیل فناوری به راهکارهایی هوشمندتر علاقه‌مندم.",
+    cta1: "مشاهده پروژه‌ها",
+    cta2: "در تماس باشیم",
   },
   terminal: {
     title: "ترمینال",
     prompt: "saman@smg:~$",
     placeholder: "دستوری تایپ کنید...",
+    welcome: "به ترمینال SMG خوش آمدید",
+    helpHint: "برای دیدن دستورات، help را وارد کنید.",
+    commandNotFound: "دستور {command} پیدا نشد. برای دیدن دستورات help را وارد کنید.",
+    commands: {
+      whoami: ["Saman Qasempour", "نقش: مهندس DevOps و توسعه‌دهنده AI", "فناوری‌ها: Linux، Docker، Python، AI و Cloud", "وضعیت: در حال ساخت سیستم‌ها"],
+      ls: ["projects/", "docker/", "linux/", "ai/", "cloud/"],
+      status: ["همه سیستم‌ها عملیاتی هستند ✓", "آپ‌تایم: ۹۹.۹٪", "پروژه‌های فعال: ۳", "آخرین استقرار: امروز"],
+      help: ["دستورات موجود:", "  whoami   - درباره من", "  ls       - فهرست پوشه‌ها", "  status   - وضعیت سیستم", "  skills   - نمایش فناوری‌ها", "  help     - نمایش راهنما"],
+      skills: ["Linux، Docker، Kubernetes", "Python، TypeScript، Bash", "AWS، Terraform، Ansible", "Prometheus، Grafana", "AI: Ollama و Local LLMs"],
+    },
   },
   about: {
     label: "درباره من",
-    title: "ساختن سیستم‌های قابل اعتماد،",
-    titleHighlight: "خط به خط",
+    title: "ساخت سیستم‌های قابل‌اعتماد،",
+    titleHighlight: "یک خط در هر بار",
     description:
-      "من سامان هستم — توسعه‌دهنده‌ای که عاشق نحوه کار زیرساخت‌ها شدم. سفر من با کنجکاوی درباره سرورها و سیستم‌عامل‌ها شروع شد و به علاقه‌ای به DevOps، هوش مصنوعی و ساخت زیرساختی که واقعاً کار کند تبدیل شد. باور دارم مهندسی عالی نامرئی است — وقتی همه چیز روان اجرا می‌شود، کسی متوجه نمی‌شود، و دقیقاً همین هدف است.",
-    interestsTitle: "علایق من",
+      "من سامان هستم — توسعه‌دهنده‌ای که عاشق درک نحوه کار فناوری در لایه‌های زیرین شده‌ام. مسیر من با کنجکاوی درباره سرورها و سیستم‌عامل‌ها آغاز شد و به علاقه‌ای جدی به دواپس، هوش مصنوعی و ساخت زیرساخت‌هایی تبدیل شد که بدون دردسر کار می‌کنند. من باور دارم مهندسی خوب نامرئی است؛ وقتی همه‌چیز به‌درستی و بدون مشکل اجرا می‌شود، کسی متوجه آن نمی‌شود، و هدف دقیقاً همین است.",
+    interestsTitle: "زمینه‌های مورد علاقه من",
     interests: [
-      "مهندسی DevOps",
+      "مهندسی دواپس",
       "هوش مصنوعی",
       "سیستم‌های لینوکس",
       "زیرساخت ابری",
       "اتوماسیون",
-      " سورس باز",
+      "متن‌باز",
       "توسعه بک‌اند",
       "طراحی سیستم",
     ],
     values: {
       engineering: {
-        title: "برتری مهندسی",
-        description: "هر سیستم با دقت و مراقبت ساخته شده است.",
+        title: "مهندسی در بالاترین سطح",
+        description: "هر سیستم با دقت و توجه ساخته می‌شود.",
       },
       reliability: {
         title: "قابلیت اطمینان",
-        description: "سیستم‌هایی که همیشه کار می‌کنند. بدون سازش.",
+        description: "سیستم‌هایی که همیشه کار می‌کنند؛ بدون هیچ مصالحه‌ای.",
       },
       innovation: {
         title: "نوآوری",
-        description: "پیشبرد مرزهای آنچه با فناوری ممکن است.",
+        description: "عبور از مرزهای ممکن و کشف راهکارهای جدید با فناوری.",
       },
       simplicity: {
         title: "سادگی",
-        description: "مشکلات پیچیده شایسته راه‌حل‌های ساده و ظریف هستند.",
+        description: "مشکلات پیچیده، شایسته راهکارهایی ساده و ظریف هستند.",
       },
     },
     stats: {
       projects: "پروژه‌ها",
-      technologies: "تکنولوژی‌ها",
+      technologies: "فناوری",
       experience: "سال تجربه",
-      openSource: "سورس باز",
+      openSource: "پروژه متن‌باز",
     },
   },
   skills: {
     label: "مهارت‌ها",
-    title: "تکنولوژی‌هایی که",
-    titleHighlight: "با آنها کار می‌کنم",
+    title: "فناوری‌هایی که با",
+    titleHighlight: "آن‌ها کار می‌کنم",
     description:
-      "مجموعه‌ای گزیده از تکنولوژی‌ها و ابزارهایی که برای ساخت سیستم‌های قابل اعتماد و مقیاس‌پذیر استفاده می‌کنم.",
+      "مجموعه‌ای منتخب از فناوری‌ها و ابزارهایی که برای ساخت سیستم‌های قابل‌اعتماد، مقیاس‌پذیر و برنامه‌های مدرن استفاده می‌کنم.",
     categories: {
       programming: "برنامه‌نویسی",
       backend: "بک‌اند",
       devops: "دواپس",
-      cloud: "ابر",
+      cloud: "رایانش ابری",
       monitoring: "مانیتورینگ",
       ai: "هوش مصنوعی",
+    },
+    items: {
+      "AI Programming": "برنامه‌نویسی هوش مصنوعی",
+      "Local LLM": "مدل‌های زبانی محلی",
+      "AI Coding Tools": "ابزارهای کدنویسی هوش مصنوعی",
+      Virtualization: "مجازی‌سازی",
+      "Server Management": "مدیریت سرور",
+      Monitoring: "مانیتورینگ",
     },
   },
   focus: {
     label: "حوزه‌های تمرکز",
-    title: "در حال",
-    titleHighlight: "تمرکز روی",
+    title: "روی چه چیزهایی",
+    titleHighlight: "تمرکز دارم؟",
     description:
-      "در حال حاضر زمان و انرژی خود را روی این حوزه‌ها سرمایه‌گذاری می‌کنم. هر کدام نشان‌دهنده تعهد به رشد و ساختن چیزهای ارزشمند هستند.",
+      "در حال حاضر زمان و انرژی خود را روی این حوزه‌ها سرمایه‌گذاری می‌کنم. هرکدام از آن‌ها نشان‌دهنده تعهد من به رشد و ساخت چیزی معنادار هستند.",
     areas: {
       devops: {
-        title: "مهندسی DevOps",
-        description: "پایپ‌لاین‌های CI/CD، اورکستریشن کانتینر و زیرس艟 به عنوان کد.",
+        title: "مهندسی دواپس",
+        description: "ساخت پایپ‌لاین‌های CI/CD، ارکستراسیون کانتینرها و زیرساخت به‌عنوان کد.",
       },
       ai: {
         title: "هوش مصنوعی",
-        description: "ساخت ابزارهای مبتنی بر AI و یکپارچه‌سازی LLM در گردش کار واقعی.",
+        description: "ساخت ابزارهای مبتنی بر هوش مصنوعی و ادغام مدل‌های زبانی بزرگ در فرایندهای واقعی.",
       },
       backend: {
         title: "توسعه بک‌اند",
@@ -481,30 +553,30 @@ export const fa: Translations = {
       },
       linux: {
         title: "سیستم‌های لینوکس",
-        description: "عمیق شدن در مدیریت سیستم، شبکه و امنیت.",
+        description: "بررسی عمیق مدیریت سیستم، شبکه و امنیت.",
       },
       cloud: {
         title: "زیرساخت ابری",
-        description: "AWS، مجازی‌سازی و الگوهای معماری کلود‌نتیو.",
+        description: "AWS، مجازی‌سازی و الگوهای معماری Cloud-Native.",
       },
       automation: {
         title: "اتوماسیون",
-        description: "ناپدید کردن وظایف تکراری با اسکریپت‌ها و ابزارها.",
+        description: "تبدیل کارهای تکراری به فرایندهای خودکار با استفاده از اسکریپت‌ها و ابزارها.",
       },
       openSource: {
-        title: "سورس باز",
-        description: "مشارکت در جامعه‌ای که چیزهای زیادی به من داد.",
+        title: "متن‌باز",
+        description: "مشارکت در جامعه‌ای که چیزهای زیادی به من آموخته است.",
       },
     },
     toolkitTitle: "ابزارهای روزانه",
     toolkit: {
       python: "پایتون",
       typescript: "تایپ‌اسکریپت",
-      javascript: "جواوااسکریپت",
+      javascript: "JavaScript",
       nextjs: "Next.js",
-      django: "جنگو",
-      docker: "داکر",
-      linux: "لینوکس",
+      django: "Django",
+      docker: "Docker",
+      linux: "Linux",
       git: "Git",
       github: "GitHub",
       vscode: "VS Code",
@@ -518,91 +590,121 @@ export const fa: Translations = {
   },
   ai: {
     label: "توسعه هوش مصنوعی",
-    title: "ساخت با",
+    title: "ساخت ابزارها با",
     titleHighlight: "هوش مصنوعی",
     description:
-      "AI برای من فقط یک کلمه بازاریابی نیست — یک ابزار روزانه است. از AI برای نوشتن کد بهتر، حل مشکلات پیچیده و ساخت سیستم‌های هوشمندتر استفاده می‌کنم. در اینجا نحوه یکپارچه‌سازی AI در گردش کارم را ببینید.",
+      "هوش مصنوعی برای من فقط یک کلمه مد روز نیست؛ بلکه یک ابزار روزمره است. از هوش مصنوعی برای نوشتن کد بهتر، حل مسائل پیچیده و ساخت سیستم‌های هوشمندتر استفاده می‌کنم. در ادامه، نحوه ادغام هوش مصنوعی در فرایند کاری من را می‌بینید.",
     tools: {
       chatgpt: {
         name: "ChatGPT",
-        description: "ایده‌پردازی، بازبینی کد، دیباگ و یادگیری مفاهیم جدید.",
+        description: "ایده‌پردازی، بررسی کد، رفع خطا و یادگیری مفاهیم جدید.",
       },
       gemini: {
         name: "Gemini",
-        description: "تحقیق، تحلیل و کاوش دیدگاه‌های مختلف در مشکلات.",
+        description: "تحقیق، تحلیل و بررسی دیدگاه‌های مختلف درباره مسائل.",
       },
       ollama: {
         name: "Ollama",
-        description: "اجرا کردن مدل‌های محلی برای کمک AI خصوصی، سریع و آفلاین.",
+        description: "اجرای مدل‌های زبانی محلی برای دستیار هوش مصنوعی سریع، خصوصی و آفلاین.",
       },
       localLlms: {
-        name: "مدل‌های محلی",
-        description: "آزمایش با مدل‌های متن‌باز برای موارد استفاده خاص.",
+        name: "مدل‌های زبانی محلی",
+        description: "آزمایش مدل‌های متن‌باز برای کاربردهای خاص.",
       },
       aiCoding: {
-        name: "ابزارهای کدنویسی AI",
-        description: "تکمیل خودکار کد مبتنی بر AI و شتاب‌بخشی توسعه.",
+        name: "ابزارهای کدنویسی هوش مصنوعی",
+        description: "تکمیل کد با کمک هوش مصنوعی و افزایش سرعت توسعه.",
       },
     },
-    usageTitle: "نحوه استفاده من از AI",
+    usageTitle: "نحوه استفاده من از هوش مصنوعی",
     usage: [
-      "تولید و بازسازی کد",
-      "دیباگ مشکلات پیچیده",
-      "یادگیری سریع‌تر تکنولوژی‌های جدید",
-      "ایده‌پردازی معماری",
+      "تولید و بازنویسی کد",
+      "رفع خطاهای پیچیده",
+      "یادگیری سریع‌تر فناوری‌های جدید",
+      "ایده‌پردازی برای تصمیمات معماری",
       "نوشتن مستندات و تست‌ها",
     ],
   },
   projects: {
     label: "پروژه‌ها",
     title: "پروژه‌های",
-    titleHighlight: "ویژه",
+    titleHighlight: "منتخب",
     description:
-      "پروژه‌های واقعی که مشکلات واقعی را حل می‌کنند. هر پروژه با هدف ساخته شده — برای یادگیری، اتوماسیون، یا بهتر کردن چیزی.",
-    github: "سورس",
-    live: "زنده",
+      "پروژه‌های واقعی برای حل مشکلات واقعی. هر پروژه با هدف مشخص ساخته شده است؛ برای یادگیری، اتوماسیون یا بهتر کار کردن یک سیستم.",
+    github: "سورس کد",
+    live: "دمو",
+    statuses: {
+      live: "فعال",
+      inDevelopment: "در حال توسعه",
+      planned: "برنامه‌ریزی‌شده",
+    },
+    titles: {
+      "smg-portfolio": "پورتفولیو SMG",
+      "infrastructure-lab": "آزمایشگاه زیرساخت",
+    },
+    descriptions: {
+      nexusops: "مرکز کنترل دواپس مبتنی بر هوش مصنوعی — برای مدیریت زیرساخت، سرورها، داکر، لاگ‌ها، مانیتورینگ و اتوماسیون از یک مکان.",
+      "smg-portfolio": "وب‌سایت برند شخصی ساخته‌شده با Next.js، TypeScript و Tailwind CSS. دو زبانه، آماده برای RTL، دارای رابط کاربری Glassmorphism و ترمینال تعاملی.",
+      "server-bot-reporter": "ربات تلگرام فقط‌خواندنی برای مانیتورینگ سرورهای لینوکس — مشاهده CPU، RAM، فضای دیسک، زمان روشن بودن سیستم و کانتینرهای Docker در یک نگاه.",
+      dockerorbit: "راهنمای کاربردی داکر — نصب، پیکربندی و یادگیری کامل کانتینرها. در دسترس به زبان‌های انگلیسی و فارسی.",
+      "infrastructure-lab": "آزمایشگاه عملی برای لینوکس، سرورهای Docker، Kubernetes، شبکه، اتوماسیون و آزمایش‌های مانیتورینگ.",
+    },
   },
   infrastructure: {
     label: "آزمایشگاه زیرساخت",
     title: "آزمایشگاه",
     titleHighlight: "زیرساخت SMG",
     description:
-      "محیط آزمایشگاهی شخصی برای آزمایش با سرورها، کانتینرها، اورکستریشن، مانیتورینگ و مدل‌های هوش مصنوعی محلی.",
+      "یک محیط آزمایشگاهی شخصی برای تجربه و آزمایش سرورها، کانتینرها، ارکستراسیون، مانیتورینگ و مدل‌های هوش مصنوعی محلی.",
+    items: ["سرورهای لینوکس", "محیط Docker", "Kubernetes", "پشته مانیتورینگ", "مدل‌های هوش مصنوعی محلی", "اتوماسیون"],
+    liveMap: "SMG / نقشه زنده",
+    hoverNode: "برای بررسی جزئیات، نشانگر را روی یک نود قرار دهید.",
+    operational: "فعال",
+    services: "سرویس",
+    uptime: "آپ‌تایم",
+    edgeSynced: "همگام‌سازی با Edge",
+    nodes: ["هسته لینوکس", "Docker", "Kubernetes", "مانیتورینگ", "هوش مصنوعی محلی"],
   },
   journey: {
     label: "سفر",
-    title: "سفر",
-    titleHighlight: "من",
+    title: "مسیر",
+    titleHighlight: "پیشرفت من",
     description:
-      "زمانبندی رشد، یادگیری و ساختن — از اولین خطوط کد تا مهندسی زیرساخت مقیاس‌پذیر.",
+      "خط زمانی رشد، یادگیری و ساختن — از اولین خطوط کد تا مهندسی زیرساخت‌های مقیاس‌پذیر.",
     current: "ساختن محصولات و بهبود مهارت‌های مهندسی",
-    goalsTitle: "جهت حرکت من",
+    now: "اکنون",
+    timeline: [
+      { year: "۲۰۲۴", title: "شروع مسیر برنامه‌نویسی", description: "شروع به یادگیری برنامه‌نویسی، توسعه وب و فریم‌ورک‌های مدرن کردم." },
+      { year: "۲۰۲۵", title: "آشنایی عمیق‌تر با لینوکس و سرورها", description: "به‌صورت عمیق وارد دنیای سیستم‌های لینوکس، مدیریت سرور، شبکه و کانتینرسازی با Docker شدم." },
+      { year: "۲۰۲۶", title: "توسعه دواپس و هوش مصنوعی", description: "در حال ساخت اتوماسیون زیرساخت، پایپ‌لاین‌های CI/CD و برنامه‌های مبتنی بر هوش مصنوعی هستم." },
+    ],
+    goalsTitle: "مسیر آینده من",
     goals: {
       shortTerm: {
-        title: "کوتاه مدت",
-        description: "تسلط بر مبانی DevOps و بهبود گردش کار CI/CD.",
+        title: "کوتاه‌مدت",
+        description: "تسلط بر مفاهیم پایه دواپس و بهبود فرایندهای CI/CD.",
       },
       oneYear: {
-        title: "یک سال",
-        description: "کار مطمئن با Kubernetes و زیرساخت ابری.",
+        title: "یک سال آینده",
+        description: "رسیدن به تسلط و اعتمادبه‌نفس کافی در Kubernetes و زیرساخت‌های ابری.",
       },
       threeYears: {
-        title: "سه سال",
-        description: "ساخت ابزارهای سورس باز و نرم‌افزار مبتنی بر AI در مقیاس بزرگ.",
+        title: "سه سال آینده",
+        description: "ساخت ابزارهای متن‌باز و نرم‌افزارهای مبتنی بر هوش مصنوعی در مقیاس بالا.",
       },
       fiveYears: {
-        title: "پنج سال",
-        description: "مهندس DevOps و AI حرفه‌ای — ساختن سیستم‌هایی که اهمیت دارند.",
+        title: "پنج سال آینده",
+        description: "تبدیل شدن به یک مهندس حرفه‌ای DevOps و AI — ساخت سیستم‌هایی که اهمیت دارند.",
       },
     },
   },
   contact: {
     label: "تماس",
-    title: "بیایید با هم",
+    title: "بیایید",
     titleHighlight: "چیزی عالی بسازیم",
     description:
-      "چه ایده پروژه‌ای داشته باشید، چه بخواهید همکاری کنید، یا فقط بخواهید سلام کنید — خوشحال می‌شوم از شما بشنوم.",
-    email: "یا مستقیماً تماس بگیرید",
+      "چه ایده‌ای برای یک پروژه داشته باشید، چه بخواهید همکاری کنیم یا حتی فقط بخواهید سلامی بکنید — خوشحال می‌شوم از شما بشنوم.",
+    email: "یا مستقیماً از طریق این ایمیل با من در ارتباط باشید:",
     emailLabel: "ارسال ایمیل",
   },
   footer: {

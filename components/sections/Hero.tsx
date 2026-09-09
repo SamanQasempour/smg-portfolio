@@ -13,7 +13,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center pt-32 md:pt-40 pb-24 md:pb-32 overflow-hidden"
+      className="hero-section relative min-h-screen flex items-center overflow-hidden"
     >
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 -left-32 w-96 h-96 bg-primary/10 rounded-full blur-[120px] animate-[pulse-glow_4s_ease-in-out_infinite]" />
@@ -23,7 +23,7 @@ export function Hero() {
 
       <Container className="relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          <div>
+          <div className="text-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -58,7 +58,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 0.6 }}
-              className="text-lg text-text-secondary max-w-lg mb-12 leading-relaxed"
+              className="text-lg text-text-secondary max-w-lg mx-auto mb-12 leading-relaxed"
             >
               {t.hero.description}
             </motion.p>
@@ -67,7 +67,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.0, duration: 0.6 }}
-              className="flex flex-wrap gap-4"
+              className="flex flex-wrap justify-center gap-4"
             >
               <a href="#projects">
                 <Button variant="primary" size="lg">

@@ -23,7 +23,7 @@ export const stackCategories: StackCategory[] = [
   {
     name: "Cloud",
     icon: "Cloud",
-    skills: ["AWS", "Virtualization", "Server Management"],
+    skills: ["AWS", "Virtualization", "Server Management", "Monitoring"],
   },
   {
     name: "Monitoring",

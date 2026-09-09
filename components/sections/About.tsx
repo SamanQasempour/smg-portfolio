@@ -5,7 +5,6 @@ import { Shield, Zap, Lightbulb, Layers, Heart } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { useLanguage } from "@/context/LanguageContext";
-import { ABOUT } from "@/lib/constants";
 
 const iconMap = [Shield, Zap, Lightbulb, Layers];
 
@@ -106,7 +105,12 @@ export function About() {
           className="glass rounded-[var(--radius-lg)] p-10 md:p-14 text-center shadow-depth-lg"
         >
           <div className="flex flex-wrap justify-center gap-12 md:gap-16">
-            {ABOUT.stats.map((stat) => (
+            {[
+              { value: "8+", label: t.about.stats.projects },
+              { value: "25+", label: t.about.stats.technologies },
+              { value: "3+", label: t.about.stats.experience },
+              { value: "6+", label: t.about.stats.openSource },
+            ].map((stat) => (
               <div key={stat.label} className="text-center">
                 <p className="text-3xl md:text-4xl font-bold gradient-text text-3d">{stat.value}</p>
                 <p className="text-sm text-text-secondary mt-1">{stat.label}</p>

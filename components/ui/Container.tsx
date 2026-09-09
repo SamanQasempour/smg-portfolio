@@ -11,7 +11,7 @@ export function Container({ children, className, id }: ContainerProps) {
     <div
       id={id}
       className={cn(
-        "w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-20",
+        "site-container w-full max-w-7xl mx-auto",
         className
       )}
     >

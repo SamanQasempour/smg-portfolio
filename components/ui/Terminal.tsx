@@ -2,19 +2,25 @@
 
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
-import { TERMINAL_COMMANDS } from "@/lib/constants";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function Terminal() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const [history, setHistory] = useState<Array<{ type: "input" | "output"; text: string }>>([
-    { type: "output", text: "Welcome to SMG Terminal" },
-    { type: "output", text: 'Type "help" for available commands.' },
+    { type: "output", text: t.terminal.welcome },
+    { type: "output", text: t.terminal.helpHint },
   ]);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setHistory([
+      { type: "output", text: t.terminal.welcome },
+      { type: "output", text: t.terminal.helpHint },
+    ]);
+  }, [locale, t.terminal.helpHint, t.terminal.welcome]);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -28,7 +34,7 @@ export function Terminal() {
 
     const newHistory = [...history, { type: "input" as const, text: trimmed }];
 
-    const output = TERMINAL_COMMANDS[trimmed];
+    const output = t.terminal.commands[trimmed];
     if (output) {
       output.forEach((line, i) => {
         setTimeout(() => {
@@ -38,7 +44,7 @@ export function Terminal() {
     } else {
       newHistory.push({
         type: "output" as const,
-        text: `command not found: ${trimmed}. Type "help" for available commands.`,
+        text: t.terminal.commandNotFound.replace("{command}", trimmed),
       });
     }
 

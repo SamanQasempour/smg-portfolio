@@ -22,7 +22,7 @@ import { useLanguage } from "@/context/LanguageContext";
 
 const langLabels: Record<string, { en: string; fa: string }> = {
   TypeScript: { en: "TypeScript", fa: "تایپ‌اسکریپت" },
-  JavaScript: { en: "JavaScript", fa: "جواوااسکریپت" },
+  JavaScript: { en: "JavaScript", fa: "JavaScript" },
   Python: { en: "Python", fa: "پایتون" },
   HTML: { en: "HTML", fa: "اچ‌تی‌ام‌ال" },
   CSS: { en: "CSS", fa: "سی‌اس‌اس" },
@@ -31,12 +31,19 @@ const langLabels: Record<string, { en: string; fa: string }> = {
   YAML: { en: "YAML", fa: "یام‌ال" },
 };
 
-function formatRelativeTime(dateString: string): string {
+function formatRelativeTime(dateString: string, locale: "en" | "fa"): string {
   const date = new Date(dateString);
   const now = new Date();
   const diffMs = now.getTime() - date.getTime();
   const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
 
+  if (locale === "fa") {
+    if (diffDays === 0) return "امروز";
+    if (diffDays === 1) return "دیروز";
+    if (diffDays < 30) return `${diffDays} روز پیش`;
+    if (diffDays < 365) return `${Math.floor(diffDays / 30)} ماه پیش`;
+    return `${Math.floor(diffDays / 365)} سال پیش`;
+  }
   if (diffDays === 0) return "Today";
   if (diffDays === 1) return "Yesterday";
   if (diffDays < 30) return `${diffDays}d ago`;
@@ -67,9 +74,10 @@ export function GitHubSection() {
       loading: "Loading repositories...",
       error: "Could not load repositories",
       languages: "Top Languages",
+      followers: "Followers",
     },
     fa: {
-      label: "سورس باز",
+      label: "متن‌باز",
       title: "فعالیت",
       titleHighlight: "GitHub",
       description:
@@ -82,6 +90,7 @@ export function GitHubSection() {
       loading: "در حال بارگذاری مخزن‌ها...",
       error: "بارگذاری مخزن‌ها ممکن نبود",
       languages: "زبان‌های برتر",
+      followers: "دنبال‌کننده",
     },
   };
 
@@ -176,7 +185,7 @@ export function GitHubSection() {
                   <p className="text-3xl md:text-4xl font-bold gradient-text text-3d">
                     {user?.followers || 0}
                   </p>
-                  <p className="text-sm text-text-secondary mt-2">Followers</p>
+                  <p className="text-sm text-text-secondary mt-2">{l.followers}</p>
                 </GlassCard>
               </motion.div>
             </div>
@@ -272,7 +281,7 @@ export function GitHubSection() {
                           </span>
                         )}
                         <span className="ms-auto">
-                          {formatRelativeTime(repo.pushed_at)}
+                          {formatRelativeTime(repo.pushed_at, locale)}
                         </span>
                       </div>
                     </GlassCard>

@@ -9,22 +9,24 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.12.1",
+    "geist": "^1.4.1",
+    "lucide-react": "^0.511.0",
     "next": "^15.3.4",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "framer-motion": "^12.12.1",
-    "lucide-react": "^0.511.0",
-    "geist": "^1.4.1",
-    "clsx": "^2.1.1"
+    "three": "^0.185.1"
   },
   "devDependencies": {
-    "typescript": "^5.8.3",
+    "@tailwindcss/postcss": "^4.1.8",
     "@types/node": "^22.15.3",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
-    "tailwindcss": "^4.1.8",
-    "@tailwindcss/postcss": "^4.1.8",
+    "@types/three": "^0.185.4",
     "eslint": "^9.27.0",
-    "eslint-config-next": "^15.3.4"
+    "eslint-config-next": "^15.3.4",
+    "tailwindcss": "^4.1.8",
+    "typescript": "^5.8.3"
   }
 }

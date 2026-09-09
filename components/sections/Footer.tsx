@@ -5,8 +5,10 @@ import { SITE_CONFIG } from "@/lib/constants";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const currentYear = new Date().getFullYear();
+  const displayYear =
+    locale === "fa" ? currentYear.toLocaleString("fa-IR") : currentYear.toString();
 
   const navLinks = [
     { label: t.nav.home, href: "#home" },
@@ -26,7 +28,7 @@ export function Footer() {
               {SITE_CONFIG.name}
             </div>
             <span className="text-sm text-text-secondary">
-              &copy; {currentYear} {SITE_CONFIG.fullName}. {t.footer.rights}
+              &copy; {displayYear} {SITE_CONFIG.fullName}. {t.footer.rights}
             </span>
           </div>
 

@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { Target } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { GlassCard } from "@/components/ui/GlassCard";
-import { JOURNEY } from "@/lib/constants";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function Journey() {
@@ -37,7 +36,7 @@ export function Journey() {
         <div className="relative max-w-3xl mx-auto">
           <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary/50 via-accent/50 to-primary/50 md:-translate-x-px" />
 
-          {JOURNEY.map((item, index) => (
+          {t.journey.timeline.map((item, index) => (
             <motion.div
               key={item.year}
               initial={{ opacity: 0, y: 30 }}
@@ -76,7 +75,7 @@ export function Journey() {
             <div className="absolute left-4 md:left-1/2 w-3 h-3 rounded-full bg-green-400 border-2 border-background md:-translate-x-1.5 -translate-x-1.5 mt-2 z-10 shadow-brand animate-pulse" />
             <div className="flex-1 ps-12 md:ps-0 md:pe-16 md:text-right">
               <span className="inline-block px-4 py-1.5 text-xs font-bold rounded-full bg-green-400/15 text-green-400 border border-green-400/20 mb-4">
-                Now
+                {t.journey.now}
               </span>
               <h3 className="text-xl font-bold mb-3 text-3d text-green-400">
                 {t.journey.current}

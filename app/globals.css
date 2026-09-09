@@ -13,7 +13,7 @@
   --color-border-light: #334155;
 
   --font-geist: "Geist", "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+  --font-mono: var(--font-jetbrains), "Fira Code", monospace;
 
   --radius-sm: 12px;
   --radius-md: 18px;
@@ -43,13 +43,29 @@ body {
   line-height: 1.6;
 }
 
-html[dir="rtl"] body {
-  font-family: "Vazirmatn", var(--font-geist);
+.site-container {
+  width: min(100%, 80rem);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 5rem);
 }
 
-html[dir="rtl"] .gradient-text {
-  direction: ltr;
-  unicode-bidi: bidi-override;
+.hero-section {
+  min-height: 100svh;
+  padding-block: clamp(7rem, 12vw, 10rem) clamp(4rem, 8vw, 8rem);
+}
+
+main > section {
+  width: 100%;
+  overflow: clip;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-vazirmatn), var(--font-geist);
+  direction: rtl;
+}
+
+html[dir="rtl"] :where(h1, h2, h3, h4, h5, h6, p, span, a, button, li) {
+  unicode-bidi: plaintext;
 }
 
 ::selection {

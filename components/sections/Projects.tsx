@@ -16,7 +16,7 @@ const statusColors = {
 };
 
 export function Projects() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
 
   return (
     <section id="projects" className="relative py-20 md:py-28">
@@ -54,22 +54,30 @@ export function Projects() {
                   <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:20px_20px]" />
                   <div className="relative text-center">
                     <p className="text-2xl font-bold gradient-text">
-                      {project.title}
+                      {t.projects.titles[project.id] || project.title}
                     </p>
                     <span
                       className={`inline-block mt-3 px-3 py-1 text-xs font-medium rounded-full border ${
                         statusColors[project.status]
                       }`}
                     >
-                      {project.status === "live" ? "Live" : project.status === "in-development" ? "In Development" : "Planned"}
+                      {project.status === "live"
+                        ? t.projects.statuses.live
+                        : project.status === "in-development"
+                          ? t.projects.statuses.inDevelopment
+                          : t.projects.statuses.planned}
                     </span>
                   </div>
                 </div>
 
                 <div className="flex-1">
-                  <h3 className="text-xl font-bold mb-3">{project.title}</h3>
+                  <h3 className="text-xl font-bold mb-3">
+                    {t.projects.titles[project.id] || project.title}
+                  </h3>
                   <p className="text-sm text-text-secondary leading-relaxed mb-5">
-                    {project.description}
+                    {locale === "fa"
+                      ? t.projects.descriptions[project.id] || project.descriptionFa
+                      : project.description}
                   </p>
 
                   <div className="flex flex-wrap gap-2.5 mb-6">

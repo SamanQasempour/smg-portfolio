@@ -67,7 +67,7 @@ export function Skills() {
                         key={skill}
                         className="px-3.5 py-2 rounded-[var(--radius-sm)] bg-white/5 border border-border hover:border-primary/30 hover:bg-primary/5 transition-all duration-200 text-sm text-text-secondary hover:text-text"
                       >
-                        {skill}
+                        {t.skills.items[skill] || skill}
                       </span>
                     ))}
                   </div>
